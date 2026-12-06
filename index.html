@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>Ba b supplements</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<style>
+  :root{
+    --bg:#0e1116;--surface:#171c24;--surface-2:#1f2530;--border:#2a323f;
+    --text:#e8edf5;--muted:#8a94a6;--accent:#b6ff3c;--danger:#ff5d5d;--gold:#ffd700;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:radial-gradient(1100px 560px at 50% -12%,#1b2431 0%,#0e1116 58%) no-repeat,#0e1116;
+    color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;}
+  #app{height:100%;}
+
+  /* ===== 品牌：改為銀灰白 ===== */
+  .brand-h1{margin:0;font-size:inherit;font-weight:inherit;line-height:1.2;flex:0 0 auto;}
+  .brand-wrap{position:relative;display:inline-block;}
+  .brand-gold{
+    font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+    background:linear-gradient(90deg,#4a4a4a 0%,#a8a8a8 25%,#ffffff 50%,#a8a8a8 75%,#4a4a4a 100%);
+    background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    animation:silverTextFlow 3s linear infinite, silverTextGlow 1.6s ease-in-out infinite;
+    display:inline-flex;align-items:baseline;
+  }
+  @keyframes silverTextFlow{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+  @keyframes silverTextGlow{
+    0%,100%{filter:drop-shadow(0 0 3px rgba(192,192,192,.5)) brightness(1);}
+    50%{filter:drop-shadow(0 0 14px rgba(220,220,220,1)) brightness(1.35);}
+  }
+  .brand-star{
+    position:absolute;color:#f0f0f0;line-height:1;pointer-events:none;z-index:1;
+    text-shadow:0 0 3px #c0c0c0,0 0 7px rgba(192,192,192,.9);
+    animation:starTwinkle 1.6s ease-in-out infinite;
+  }
+  @keyframes starTwinkle{0%,100%{opacity:0;}50%{opacity:1;filter:brightness(1.5);}}
+
+  /* ===== 右上角導航（保留原按鈕顏色與形狀） ===== */
+  .global-nav{
+    position:fixed;top:calc(var(--safe-top) + 42px);right:10px;
+    display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;align-items:center;z-index:70;
+    max-width:calc(100vw - 20px);
+  }
+  .records-btn{
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:5px 7px;font-size:10.5px;font-weight:600;
+    cursor:pointer;transition:.15s;white-space:nowrap;text-align:center;
+  }
+  .records-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .records-btn.active{
+    border-color:var(--accent);color:var(--accent);background:rgba(182,255,60,.1);
+  }
+
+  .page-header-left{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;}
+  .page-subtitle{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .back-btn{
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:8px 14px;font-size:12px;cursor:pointer;transition:.15s;
+    white-space:nowrap;
+  }
+  .back-btn:hover{border-color:#3b4657;background:var(--surface-2);}
+  .done-btn{
+    background:var(--accent);border:1px solid var(--accent);color:#0e1116;border-radius:10px;
+    padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;
+  }
+  .done-btn:hover{filter:brightness(1.1);}
+  .edit-btn{
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;
+  }
+  .edit-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ===== 主頁（棒形圖全滿 = 6 個月） ===== */
+  .home-page{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(var(--safe-top) + 22px) 16px 24px;overflow:hidden;}
+  .home-header{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    margin-bottom:18px;flex:0 0 auto;gap:10px;padding-right:200px;
+  }
+  .home-chart{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;}
+  .home-chart-inner{margin:auto 0;width:100%;}
+  .home-bar-row{margin-bottom:18px;cursor:default;border-radius:10px;transition:background .15s;padding:6px 8px;margin-left:-8px;margin-right:-8px;}
+  .home-bar-row:last-child{margin-bottom:0;}
+  .home-bar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;gap:10px;}
+  .home-bar-name{font-size:13.5px;font-weight:600;overflow-wrap:anywhere;line-height:1.3;}
+  .home-bar-val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto;}
+  .home-bar-val small{font-size:10px;font-weight:500;color:var(--muted);margin-left:2px;}
+  .home-bar-bg{height:14px;background:var(--surface);border-radius:7px;overflow:hidden;border:1px solid var(--border);}
+  .home-bar{height:100%;border-radius:7px;position:relative;overflow:hidden;transition:width .6s cubic-bezier(.22,1,.36,1);}
+  .home-bar.red{background:linear-gradient(90deg,#c62828,#ff5d5d);box-shadow:0 0 8px rgba(255,93,93,.4);}
+  .home-bar.orange{background:linear-gradient(90deg,#d97a12,#ffb450);box-shadow:0 0 8px rgba(255,180,80,.4);}
+  .home-bar.green{background:linear-gradient(90deg,#6fbf1e,#b6ff3c);box-shadow:0 0 10px rgba(182,255,60,.45);}
+  .home-bar.gold{
+    background:linear-gradient(90deg,#b8860b,#ffd700 45%,#fff3a0 55%,#ffd700 65%,#b8860b);
+    background-size:200% 100%;box-shadow:0 0 16px rgba(255,215,0,.8), 0 0 32px rgba(255,215,0,.4);
+    animation:goldPulse 1.5s ease-in-out infinite, goldFlow 2.2s linear infinite;
+  }
+  .home-bar.gold::after{
+    content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);
+    animation:goldShine 1.8s ease-in-out infinite;
+  }
+  @keyframes goldPulse{0%,100%{box-shadow:0 0 12px rgba(255,215,0,.5), 0 0 24px rgba(255,215,0,.2);}50%{box-shadow:0 0 22px rgba(255,215,0,1), 0 0 44px rgba(255,215,0,.5);}}
+  @keyframes goldFlow{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+  @keyframes goldShine{0%{left:-70%;}55%{left:130%;}100%{left:130%;}}
+
+  .home-bar-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px;color:var(--muted);gap:8px;flex-wrap:wrap;}
+  .home-bar-foot b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums;}
+  .home-bar-foot .dose-tag{color:var(--accent);font-weight:700;}
+
+  .empty{text-align:center;padding:30px 20px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:12.5px;line-height:1.7;}
+
+  /* ===== 共用 ===== */
+  .page{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:var(--safe-top);overflow-y:auto;}
+  .page-header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 16px 12px;gap:12px;padding-right:200px;}
+  .page-content{flex:1;padding:0 16px 120px;max-width:760px;margin:0 auto;width:100%;}
+  .setting-section-title{font-size:13px;font-weight:700;color:var(--text);margin:18px 0 10px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .setting-section-desc{font-size:11.5px;color:var(--muted);margin:0 0 12px;line-height:1.6;}
+
+  /* ===== 庫存頁 ===== */
+  .records-content{padding:0 16px 120px;max-width:760px;margin:0 auto;width:100%;}
+  .supp-row{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
+  .supp-row-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .supp-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto;}
+  .supp-info{flex:1;min-width:0;}
+  .supp-name{font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;}
+  .supp-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
+  .supp-stock{
+    font-size:20px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;
+    flex:0 0 auto;min-width:56px;text-align:right;
+  }
+  .stock-btn-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+  .stock-btn{
+    padding:8px 2px;border-radius:8px;border:1px solid var(--border);
+    background:var(--surface-2);color:var(--text);font-size:11px;font-weight:700;
+    cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums;line-height:1;
+  }
+  .stock-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .stock-btn.minus:hover{border-color:var(--danger);color:var(--danger);}
+  .stock-btn.plus{color:var(--accent);}
+
+  /* ===== 購買計劃 ===== */
+  .plan-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;}
+  .plan-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .plan-name{font-size:13.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;}
+  .plan-meta{font-size:12px;color:var(--muted);margin-bottom:4px;line-height:1.5;}
+  .plan-meta b{color:var(--text);font-weight:800;}
+  .plan-result{margin-top:10px;padding:10px 12px;background:var(--surface-2);border-radius:10px;font-size:12.5px;line-height:1.5;}
+  .plan-result b{color:var(--accent);font-weight:800;font-size:15px;}
+
+  /* ===== 格價頁 ===== */
+  .price-page{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;padding-top:calc(var(--safe-top) + 70px);}
+  .price-header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 16px 8px;gap:12px;padding-right:200px;}
+  .price-sticky{
+    position:sticky;top:calc(var(--safe-top) + 70px);z-index:25;
+    background:linear-gradient(180deg,rgba(23,28,36,.98),rgba(23,28,36,.95));
+    border-bottom:1px solid var(--border);
+    padding:12px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .price-sticky-title{font-size:13px;font-weight:700;margin-bottom:4px;line-height:1.3;overflow-wrap:anywhere;}
+  .price-sticky-info{font-size:12px;color:var(--muted);line-height:1.5;}
+  .price-sticky-info b{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums;}
+  .price-content{padding:14px 16px 140px;max-width:760px;margin:0 auto;width:100%;}
+
+  .offer-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:14px;margin-bottom:10px;cursor:pointer;transition:.15s;position:relative;
+  }
+  .offer-card:hover{border-color:#3b4657;}
+  .offer-card.selected{border-color:var(--accent);background:rgba(182,255,60,.05);box-shadow:0 0 0 1px var(--accent);}
+  .offer-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .offer-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex:0 0 auto;position:relative;transition:.15s;}
+  .offer-card.selected .offer-radio{border-color:var(--accent);}
+  .offer-card.selected .offer-radio::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent);}
+  .offer-name{flex:1;font-size:13.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;min-width:0;}
+  .offer-detail{font-size:11.5px;color:var(--muted);margin-left:28px;line-height:1.5;margin-bottom:6px;}
+  .offer-cost{font-size:12px;margin-left:28px;line-height:1.5;}
+  .offer-cost b{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums;}
+  .offer-url{display:inline-block;margin-left:28px;margin-top:8px;font-size:11.5px;color:#5cb8ff;text-decoration:none;}
+  .offer-url:hover{text-decoration:underline;}
+
+  .add-item-btn{
+    width:100%;padding:13px;border-radius:12px;background:var(--surface-2);
+    border:1px solid var(--border);color:var(--text);font-size:14px;font-weight:600;
+    cursor:pointer;transition:.15s;margin-top:6px;
+  }
+  .add-item-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  .add-offer-form{
+    background:var(--surface);border:1px solid var(--accent);border-radius:14px;
+    padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px;
+  }
+  .add-offer-form input,.add-offer-form select{
+    width:100%;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:9px;color:var(--text);padding:10px 12px;font-size:13px;
+    font-family:inherit;outline:none;
+  }
+  .add-offer-form input:focus,.add-offer-form select:focus{border-color:var(--accent);}
+  .aof-row{display:flex;gap:10px;}
+  .aof-row input,.aof-row select{flex:1;min-width:0;}
+  .url-hint{font-size:10.5px;color:var(--accent);margin-top:-4px;line-height:1.4;min-height:14px;}
+
+  .purchase-summary{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:20px;}
+  .ps-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12.5px;gap:10px;}
+  .ps-row span{color:var(--muted);flex:1;}
+  .ps-row b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums;text-align:right;}
+  .ps-row b.accent{color:var(--accent);}
+  .bottle-input{
+    width:70px;text-align:center;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:8px;color:var(--text);padding:6px 4px;font-size:13px;font-weight:700;
+    font-family:inherit;outline:none;font-variant-numeric:tabular-nums;
+  }
+  .bottle-input:focus{border-color:var(--accent);}
+  .months-input{
+    width:60px;text-align:center;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:8px;color:var(--text);padding:6px 4px;font-size:13px;font-weight:700;
+    font-family:inherit;outline:none;font-variant-numeric:tabular-nums;
+  }
+  .months-input:focus{border-color:var(--accent);}
+
+  /* ===== 收貨頁 ===== */
+  .receive-content{padding:0 16px 140px;max-width:760px;margin:0 auto;width:100%;}
+  .receive-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;}
+  .receive-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .receive-name{font-size:13.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;}
+  .receive-meta{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5;}
+  .receive-meta b{color:var(--accent);font-weight:800;}
+  .receive-bar-wrap{margin-bottom:10px;}
+  .receive-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);}
+  .receive-bar-stock{height:100%;transition:width .5s;}
+  .receive-bar-incoming{
+    height:100%;transition:width .5s;
+    background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.18) 4px,rgba(255,255,255,.18) 8px);
+  }
+  .receive-bar-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums;}
+  .receive-summary{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;
+  }
+  .receive-summary-item{
+    background:var(--surface-2);border-radius:10px;padding:8px 10px;
+    font-size:11px;color:var(--muted);line-height:1.4;
+  }
+  .receive-summary-item b{display:block;font-size:15px;color:var(--accent);font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;}
+  .receive-actions{border-top:1px solid var(--border);padding-top:10px;}
+  .receive-item{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:12px;flex-wrap:wrap;}
+  .ri-name{flex:1;min-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ri-date{flex:0 0 auto;color:var(--muted);font-size:11px;}
+  .ri-btns{display:flex;gap:6px;flex:0 0 auto;}
+  .ri-btn{
+    padding:6px 12px;font-size:11.5px;border-radius:8px;font-weight:700;
+    cursor:pointer;transition:.15s;border:1px solid var(--border);
+    background:var(--surface-2);color:var(--text);
+  }
+  .ri-btn.receive{background:var(--accent);border-color:var(--accent);color:#0e1116;}
+  .ri-btn.receive:hover{filter:brightness(1.1);}
+  .ri-btn.edit:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ===== 設定頁 ===== */
+  .drag-list{display:flex;flex-direction:column;gap:8px;}
+  .drag-item{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;transition:.15s;user-select:none;}
+  .drag-item.dragging{opacity:.5;border-color:var(--accent);background:var(--surface-2);}
+  .drag-item.drag-over{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+  .drag-handle{flex:0 0 24px;font-size:16px;color:var(--muted);cursor:grab;text-align:center;line-height:1;}
+  .drag-handle:active{cursor:grabbing;}
+  .drag-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;}
+  .drag-name{flex:1;font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .toggle{position:relative;flex:0 0 46px;width:46px;height:26px;border-radius:999px;cursor:pointer;background:var(--surface-2);border:1px solid var(--border);transition:.2s;}
+  .toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s;}
+  .toggle.on{background:rgba(182,255,60,.2);border-color:var(--accent);}
+  .toggle.on::after{left:22px;background:var(--accent);}
+
+  .goal-input-row{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap;}
+  .gir-name{flex:1;font-size:12.5px;font-weight:600;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .gir-input{
+    flex:0 0 70px;width:70px;text-align:center;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:9px;color:var(--text);
+    padding:8px 4px;font-size:13px;font-weight:700;font-family:inherit;
+    outline:none;font-variant-numeric:tabular-nums;
+  }
+  .gir-input:focus{border-color:var(--accent);}
+  .gir-unit{font-size:11px;color:var(--muted);flex:0 0 auto;}
+  .dose-mode-mini{
+    flex:0 0 auto;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+    background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:700;
+    cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .dose-mode-mini:hover{border-color:var(--accent);color:var(--accent);}
+  .dose-mode-mini.amount{background:rgba(92,184,255,.15);border-color:#5cb8ff;color:#5cb8ff;}
+
+  .edit-list{display:flex;flex-direction:column;gap:8px;}
+  .edit-row{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;}
+  .edit-input{
+    flex:1;min-width:0;padding:8px 10px;font-size:13.5px;background:var(--surface-2);
+    border:1px solid var(--accent);border-radius:9px;color:var(--text);outline:none;font-family:inherit;
+  }
+  .edit-color{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);cursor:pointer;}
+  .edit-unit{flex:0 0 56px !important;width:56px !important;text-align:center;}
+  .edit-btn-small{
+    flex:0 0 auto;width:30px;height:30px;border-radius:8px;border:none;background:transparent;
+    color:var(--muted);cursor:pointer;font-size:13px;display:flex;align-items:center;
+    justify-content:center;transition:.15s;
+  }
+  .edit-btn-small:hover{background:var(--surface-2);color:var(--text);}
+  .edit-btn-small.del:hover{background:rgba(255,93,93,.12);color:var(--danger);}
+  .edit-btn-small.detail{color:#5cb8ff;}
+  .edit-btn-small.detail:hover{background:rgba(92,184,255,.12);}
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:calc(var(--safe-bottom) + 80px);transform:translate(-50%,12px);
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    padding:10px 18px;border-radius:999px;font-size:12.5px;white-space:nowrap;
+    opacity:0;transition:opacity .25s,transform .25s;z-index:100;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  .app-version{
+    position:fixed;left:6px;bottom:calc(var(--safe-bottom) + 4px);
+    font-size:7px;line-height:1;color:var(--muted);z-index:60;pointer-events:none;
+    user-select:none;white-space:nowrap;opacity:.85;
+  }
+
+  /* ===== Modal ===== */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding-top:10vh;overflow-y:auto;animation:fadeIn .18s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .modal-box{
+    width:92%;max-width:480px;background:var(--surface);border:1px solid var(--border);
+    border-radius:18px;padding:18px;margin-bottom:40px;
+    animation:popIn .22s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes popIn{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;}
+  .modal-title{font-size:14px;font-weight:700;overflow-wrap:anywhere;}
+  .modal-close{
+    background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;
+    padding:4px 10px;border-radius:8px;flex:0 0 auto;
+  }
+  .modal-close:hover{color:var(--text);background:var(--surface-2);}
+  .modal-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+  .modal-field label{font-size:12px;color:var(--muted);}
+  .modal-field input,.modal-field select{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:9px;
+    padding:10px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;
+  }
+  .modal-field input:focus,.modal-field select:focus{border-color:var(--accent);}
+  .modal-hint{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+  .radio-option{
+    display:flex;align-items:center;gap:10px;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+    cursor:pointer;transition:.15s;font-size:13px;
+  }
+  .radio-option:hover{border-color:#3b4657;}
+  .radio-option.active{border-color:var(--accent);background:rgba(182,255,60,.06);}
+  .radio-dot{
+    width:18px;height:18px;border-radius:50%;border:2px solid var(--border);
+    flex:0 0 auto;position:relative;transition:.15s;
+  }
+  .radio-option.active .radio-dot{border-color:var(--accent);}
+  .radio-option.active .radio-dot::after{
+    content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent);
+  }
+
+  @media (min-width:640px){
+    .page-header{padding:28px 24px 14px;padding-right:210px;}
+    .home-page{padding:calc(var(--safe-top) + 28px) 24px 28px;}
+    .price-header{padding:10px 24px 10px;padding-right:210px;}
+    .price-sticky{padding:14px 24px;}
+    .price-content{padding:14px 24px 140px;}
+    .records-content,.receive-content,.page-content{padding-left:24px;padding-right:24px;}
+    .brand-gold{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="global-nav" id="globalNav">
+  <button class="records-btn" data-act="go-home">主頁</button>
+  <button class="records-btn" data-act="go-records">庫存</button>
+  <button class="records-btn" data-act="go-plan">購買計劃</button>
+  <button class="records-btn" data-act="go-receive">收貨</button>
+  <button class="records-btn" data-act="go-settings">設定</button>
+</nav>
+
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="app-version" id="appVersion"></div>
+
+<script>
+/* ============================================================
+   常數
+   ============================================================ */
+const STORAGE_KEY = 'supplog.v4';
+const DEFAULT_PLAN_MONTHS = 6;
+const DAYS_PER_MONTH = 30;
+
+/* ============================================================
+   預設補給品
+   ============================================================ */
+const DEFAULT_SUPPLEMENTS = [
+  { key: 'omega800', name: 'California Gold Nutrition, Omega 800 特濃縮 Omega-3 魚油丸', color: '#4a9eff', unit: '粒', stock: 30, dosePills: 1, perPillAmount: 800, amountUnit: 'mg', dailyDoses: 1, bottlePills: 90, price: 0, url: 'https://hk.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-1-000-mg-90-fish-gelatin-softgels/85180', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 800, planMonths: 6 },
+  { key: 'naturelo', name: 'NATURELO, 女性每日一片複合維生素，240 粒素食膠囊', color: '#f5c542', unit: '粒', stock: 100, dosePills: 1, perPillAmount: 0, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/naturelo-one-daily-multivitamin-for-women-240-vegetarian-capsules/119572', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 0, planMonths: 6 },
+  { key: 'lutein', name: 'Swanson Vitamins, Lutein, High Potency, 20 mg, 120 Softgels', color: '#ff9f43', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 20, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: '', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 20, planMonths: 6 },
+  { key: 'hyaluronic', name: 'Nutricost, Hyaluronic Acid, 100 mg, 120 Capsules', color: '#22d3ee', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 100, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/nutricost-hyaluronic-acid-100-mg-120-capsules/128923', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 100, planMonths: 6 },
+  { key: 'arginine', name: 'Nutricost, L-精胺酸 + L-瓜氨酸，750 毫克，240 粒膠囊', color: '#a78bfa', unit: '粒', stock: 0, dosePills: 6, perPillAmount: 500, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/nutricost-l-arginine-l-citrulline-240-capsules/124137', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 3000, planMonths: 6 },
+  { key: 'creatine', name: 'Nutricost, 表現提升，一水肌酸，3 克，500 粒膠囊', color: '#52c97a', unit: '粒', stock: 0, dosePills: 4, perPillAmount: 750, amountUnit: 'mg', dailyDoses: 1, bottlePills: 500, price: 0, url: 'https://hk.iherb.com/pr/nutricost-performance-creatine-monohydrate-500-capsules-0-75-g-per-capsule/141672', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 3000, planMonths: 6 },
+  { key: 'nmn', name: "Dr. Murray's, NMN，400 毫克，60 粒全素膠囊", color: '#ff6b6b', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 400, amountUnit: 'mg', dailyDoses: 1, bottlePills: 60, price: 0, url: "https://hk.iherb.com/pr/dr-murray-s-nmn-400-mg-60-vegan-capsules/152392", offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 400, planMonths: 6 },
+  { key: 'collagen', name: "Doctor's Best, Collagen Types 1 and 3 & Vitamin C, 540 Tablets", color: '#ff9ec4', unit: '粒', stock: 0, dosePills: 3, perPillAmount: 1000, amountUnit: 'mg', dailyDoses: 1, bottlePills: 540, price: 0, url: 'https://hk.iherb.com/pr/doctor-s-best-collagen-types-1-and-3-vitamin-c-540-tablets/55352', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 3000, planMonths: 6 },
+  { key: 'ucii', name: 'NOW Foods, UC-II®，關節健康，含未變性的 II 型膠原蛋白，120 顆膠囊', color: '#7dd3fc', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 40, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/now-foods-uc-ii-joint-health-with-undenatured-type-ii-collagen-120-capsules/64318', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 40, planMonths: 6 }
+];
+
+/* ============================================================
+   工具
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayDate = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const toDateStr = d => {
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+};
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function brandHTML() {
+  let stars = '';
+  for (let i = 0; i < 5; i++) {
+    const top = (-15 + Math.random()*115).toFixed(1);
+    const left = (-8 + Math.random()*108).toFixed(1);
+    const delay = (Math.random()*2).toFixed(2);
+    const dur = (1.2 + Math.random()*1.3).toFixed(2);
+    const sz = (7 + Math.random()*4).toFixed(1);
+    stars += `<span class="brand-star" style="top:${top}%;left:${left}%;font-size:${sz}px;animation-delay:-${delay}s;animation-duration:${dur}s">✦</span>`;
+  }
+  return `<h1 class="brand-h1"><span class="brand-wrap"><span class="brand-gold">Ba b supplements</span>${stars}</span></h1>`;
+}
+
+/* ============================================================
+   URL 自動提取產品名稱 + 每樽粒數
+   ============================================================ */
+const PILL_UNITS = 'capsules|softgels|tablets|fish\\s*gelatin\\s*softgels';
+const PACK_PATTERN = new RegExp(`[\\s-]\\d+[\\s-]+(?:(?:vegetarian|vegan|fish[\\s-]+gelatin)[\\s-]+)?(?:${PILL_UNITS}).*$`, 'i');
+const PILLS_PATTERN = new RegExp(`(\\d+)[\\s-]+(?:(?:vegetarian|vegan|fish[\\s-]+gelatin)[\\s-]+)?(?:${PILL_UNITS})`, 'i');
+
+function extractFromUrl(url) {
+  if (!url) return { name: '', pills: null };
+  let slug = '';
+  const m1 = url.match(/\/pr\/([^\/?#]+)\/\d+/i);
+  if (m1) slug = m1[1];
+  else {
+    const m2 = url.match(/\/pr\/([^\/?#]+)/i);
+    if (m2) slug = m2[1];
+  }
+  if (!slug) return { name: '', pills: null };
+  const pm = slug.match(PILLS_PATTERN);
+  const pills = pm ? parseInt(pm[1], 10) : null;
+  let nameSlug = slug.replace(PACK_PATTERN, '');
+  if (!nameSlug) nameSlug = slug;
+  const name = nameSlug.replace(/-/g, ' ').replace(/\s+/g, ' ').replace(/\b([a-z])/g, (_, c) => c.toUpperCase()).trim();
+  return { name, pills };
+}
+
+/* ============================================================
+   State
+   ============================================================ */
+const state = {
+  page: 'home',
+  supplements: [],
+  homeOrder: [],
+  homeVisible: {},
+  purchases: [],
+  activeSupplementKey: null,
+  isEditingItems: false
+};
+
+function getSupp(key) { return state.supplements.find(s => s.key === key); }
+
+/* ============================================================
+   Load / Save
+   ============================================================ */
+function ensureSettings() {
+  const validKeys = new Set(state.supplements.map(s => s.key));
+  const order = [], seen = new Set();
+  (state.homeOrder || []).forEach(k => { if (validKeys.has(k) && !seen.has(k)) { order.push(k); seen.add(k); } });
+  state.supplements.forEach(s => { if (!seen.has(s.key)) { order.push(s.key); seen.add(s.key); } });
+  state.homeOrder = order;
+  const vis = {};
+  state.supplements.forEach(s => { vis[s.key] = (typeof state.homeVisible[s.key] === 'boolean') ? state.homeVisible[s.key] : true; });
+  state.homeVisible = vis;
+  state.supplements.forEach(s => {
+    if (typeof s.stock !== 'number') s.stock = 0;
+    if (typeof s.dosePills !== 'number' || s.dosePills < 1) s.dosePills = 1;
+    if (typeof s.perPillAmount !== 'number') s.perPillAmount = 0;
+    if (s.amountUnit !== 'g') s.amountUnit = 'mg';
+    if (typeof s.dailyDoses !== 'number' || s.dailyDoses < 1) s.dailyDoses = 1;
+    if (typeof s.bottlePills !== 'number' || s.bottlePills < 1) s.bottlePills = 100;
+    if (typeof s.price !== 'number') s.price = 0;
+    if (typeof s.url !== 'string') s.url = '';
+    if (!Array.isArray(s.offers)) s.offers = [];
+    if (!s.selectedOfferId) s.selectedOfferId = 'main';
+    if (!s.lastDeducted) s.lastDeducted = null;
+    if (s.doseMode !== 'pill' && s.doseMode !== 'amount') s.doseMode = 'pill';
+    if (typeof s.targetAmount !== 'number') s.targetAmount = s.dosePills * s.perPillAmount;
+    if (typeof s.planMonths !== 'number' || s.planMonths < 1) s.planMonths = 6;
+  });
+}
+
+function processDailyDeduction() {
+  const today = toDateStr(todayDate());
+  let changed = false;
+  state.supplements.forEach(s => {
+    if (!s.lastDeducted) { s.lastDeducted = today; changed = true; return; }
+    if (s.lastDeducted === today) return;
+    const last = new Date(s.lastDeducted + 'T00:00:00');
+    const now = new Date(today + 'T00:00:00');
+    const daysPassed = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+    if (daysPassed <= 0) return;
+    const totalDeduct = dailyPills(s) * daysPassed;
+    s.stock = Math.max(0, s.stock - totalDeduct);
+    s.lastDeducted = today;
+    changed = true;
+  });
+  if (changed) saveData();
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const p = raw ? JSON.parse(raw) : null;
+    if (p && p.version === 'v4' && Array.isArray(p.supplements) && p.supplements.length) {
+      state.supplements = p.supplements;
+      state.homeOrder = p.homeOrder || [];
+      state.homeVisible = p.homeVisible || {};
+      state.purchases = p.purchases || [];
+    } else {
+      state.supplements = JSON.parse(JSON.stringify(DEFAULT_SUPPLEMENTS));
+      state.homeOrder = state.supplements.map(s => s.key);
+      state.homeVisible = {};
+      state.supplements.forEach(s => state.homeVisible[s.key] = true);
+      state.purchases = [];
+    }
+    ensureSettings();
+    processDailyDeduction();
+    saveData();
+  } catch (e) {
+    console.error(e);
+    state.supplements = JSON.parse(JSON.stringify(DEFAULT_SUPPLEMENTS));
+    state.homeOrder = state.supplements.map(s => s.key);
+    state.homeVisible = {};
+    state.supplements.forEach(s => state.homeVisible[s.key] = true);
+    state.purchases = [];
+    ensureSettings();
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      version: 'v4',
+      supplements: state.supplements,
+      homeOrder: state.homeOrder,
+      homeVisible: state.homeVisible,
+      purchases: state.purchases
+    }));
+  } catch (e) { toast('儲存失敗'); }
+}
+
+/* ============================================================
+   計算輔助
+   ============================================================ */
+function dosesAvailable(s) { return Math.floor(s.stock / Math.max(1, s.dosePills)); }
+function dailyPills(s) { return s.dosePills * (s.dailyDoses || 1); }
+
+function planPills(s, months) {
+  const m = months || s.planMonths || DEFAULT_PLAN_MONTHS;
+  return dailyPills(s) * m * DAYS_PER_MONTH;
+}
+function planBottles(s, pillsPerBottle, months) {
+  const need = Math.max(0, planPills(s, months) - s.stock);
+  if (need <= 0) return 0;
+  return Math.ceil(need / pillsPerBottle);
+}
+function getTargetAmount(s) {
+  if (s.doseMode === 'amount' && s.targetAmount > 0) return s.targetAmount;
+  return s.dosePills * s.perPillAmount;
+}
+function getAllOffers(s) {
+  const main = { id: 'main', name: s.name + '（預設）', url: s.url || '', price: s.price, pillsPerBottle: s.bottlePills, amountPerPill: s.perPillAmount, amountUnit: s.amountUnit, isMain: true };
+  return [main, ...(s.offers || []).map(o => ({ ...o, isMain: false }))];
+}
+function getSelectedOffer(s) {
+  const offers = getAllOffers(s);
+  return offers.find(o => o.id === (s.selectedOfferId || 'main')) || offers[0];
+}
+function offerDoseInfo(offer, s) {
+  if (!s.perPillAmount) return { targetAmount: 0, pillsNeeded: s.dosePills, costPerPill: 0, costPerDose: 0 };
+  const targetAmount = getTargetAmount(s);
+  const pillsNeeded = Math.max(1, Math.ceil(targetAmount / Math.max(1, offer.amountPerPill)));
+  const costPerPill = offer.pillsPerBottle > 0 ? offer.price / offer.pillsPerBottle : 0;
+  const costPerDose = costPerPill * pillsNeeded;
+  return { targetAmount, pillsNeeded, costPerPill, costPerDose };
+}
+function fmtDoseTarget(s) {
+  if (s.doseMode === 'amount' && s.targetAmount > 0) {
+    return s.targetAmount + ' ' + s.amountUnit;
+  }
+  if (s.perPillAmount > 0) {
+    return s.dosePills + ' ' + s.unit + '（' + (s.dosePills * s.perPillAmount) + ' ' + s.amountUnit + '）';
+  }
+  return s.dosePills + ' ' + s.unit;
+}
+
+/* ============================================================
+   Router
+   ============================================================ */
+function render() {
+  try {
+    if (state.page === 'home') renderHome();
+    else if (state.page === 'records') renderRecordsPage();
+    else if (state.page === 'plan') renderPlanPage();
+    else if (state.page === 'price') renderPricePage();
+    else if (state.page === 'receive') renderReceivePage();
+    else if (state.page === 'settings') renderSettingsPage();
+    updateGlobalNav();
+  } catch (e) {
+    console.error(e);
+    $('#app').innerHTML = '<div style="padding:20px;text-align:center;">載入失敗<br>' + esc(e.message) + '</div>';
+  }
+}
+
+function updateGlobalNav() {
+  const nav = document.getElementById('globalNav');
+  if (!nav) return;
+  let cur = null;
+  if (state.page === 'home') cur = 'go-home';
+  else if (state.page === 'records') cur = 'go-records';
+  else if (state.page === 'plan' || state.page === 'price') cur = 'go-plan';
+  else if (state.page === 'receive') cur = 'go-receive';
+  else if (state.page === 'settings') cur = 'go-settings';
+  nav.querySelectorAll('[data-act]').forEach(b => b.classList.toggle('active', b.dataset.act === cur));
+}
+
+/* ============================================================
+   主頁（棒形圖全滿 = planMonths 個月）
+   ============================================================ */
+function renderHome() {
+  const order = state.homeOrder.filter(k => state.homeVisible[k] !== false);
+  const rows = order.map(key => {
+    const s = getSupp(key);
+    if (!s) return '';
+    const doses = dosesAvailable(s);
+    const daysLeft = doses / (s.dailyDoses || 1);
+    const targetDays = (s.planMonths || DEFAULT_PLAN_MONTHS) * DAYS_PER_MONTH;
+    // 全滿 = 目標月數；多於目標就全滿；少於目標依次遞減
+    const pct = Math.min(100, (daysLeft / targetDays) * 100);
+    let lvl = 'green';
+    if (daysLeft <= 7) lvl = 'red';
+    else if (daysLeft <= 14) lvl = 'orange';
+    else if (daysLeft >= targetDays) lvl = 'gold';
+
+    const perDose = s.perPillAmount > 0 ? (s.dosePills * s.perPillAmount) + ' ' + s.amountUnit : '';
+    const perPill = s.perPillAmount > 0 ? s.perPillAmount + ' ' + s.amountUnit : '—';
+
+    return `
+      <div class="home-bar-row" data-key="${key}">
+        <div class="home-bar-head">
+          <span class="home-bar-name">${esc(s.name)}</span>
+          <span class="home-bar-val">${s.stock}<small>${esc(s.unit)}</small></span>
+        </div>
+        <div class="home-bar-bg"><div class="home-bar ${lvl}" style="width:${pct}%"></div></div>
+        <div class="home-bar-foot">
+          <span>每粒 <b>${esc(perPill)}</b>${perDose ? ' · 每劑 <span class="dose-tag">' + s.dosePills + ' ' + esc(s.unit) + '（' + perDose + '）</span>' : ''}</span>
+          <span>可食 <b>${doses}</b> 次</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  $('#app').innerHTML = `
+    <div class="home-page">
+      <div class="home-header">
+        <div class="page-header-left">${brandHTML()}<span class="page-subtitle">補給品庫存 · 現有數量</span></div>
+      </div>
+      <div class="home-chart">
+        <div class="home-chart-inner">${rows || '<div class="empty">目前沒有補給品，請到「設定」新增。</div>'}</div>
+      </div>
+    </div>`;
+
+  requestAnimationFrame(() => {
+    $$('.home-bar').forEach(bar => {
+      const t = bar.style.width;
+      bar.style.width = '0';
+      requestAnimationFrame(() => { bar.style.width = t; });
+    });
+  });
+}
+
+/* ============================================================
+   庫存頁
+   ============================================================ */
+function renderRecordsPage() {
+  const rows = state.supplements.map(s => {
+    const doses = dosesAvailable(s);
+    const perPill = s.perPillAmount > 0 ? s.perPillAmount + ' ' + s.amountUnit : '—';
+    return `
+      <div class="supp-row" data-key="${s.key}">
+        <div class="supp-row-head">
+          <span class="supp-dot" style="background:${s.color}"></span>
+          <div class="supp-info">
+            <div class="supp-name">${esc(s.name)}</div>
+            <div class="supp-meta">每粒 ${esc(perPill)} · 每劑 ${s.dosePills} ${esc(s.unit)} · 可食 ${doses} 次</div>
+          </div>
+          <span class="supp-stock">${s.stock}</span>
+        </div>
+        <div class="stock-btn-grid">
+          <button class="stock-btn minus" data-act="stock-change" data-key="${s.key}" data-val="-100">-100</button>
+          <button class="stock-btn minus" data-act="stock-change" data-key="${s.key}" data-val="-50">-50</button>
+          <button class="stock-btn minus" data-act="stock-change" data-key="${s.key}" data-val="-20">-20</button>
+          <button class="stock-btn minus" data-act="stock-change" data-key="${s.key}" data-val="-10">-10</button>
+          <button class="stock-btn minus" data-act="stock-change" data-key="${s.key}" data-val="-1">-1</button>
+          <button class="stock-btn plus" data-act="stock-change" data-key="${s.key}" data-val="1">+1</button>
+          <button class="stock-btn plus" data-act="stock-change" data-key="${s.key}" data-val="10">+10</button>
+          <button class="stock-btn plus" data-act="stock-change" data-key="${s.key}" data-val="20">+20</button>
+          <button class="stock-btn plus" data-act="stock-change" data-key="${s.key}" data-val="50">+50</button>
+          <button class="stock-btn plus" data-act="stock-change" data-key="${s.key}" data-val="100">+100</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  $('#app').innerHTML = `
+    <div class="page">
+      <header class="page-header">
+        <div class="page-header-left">${brandHTML()}<span class="page-subtitle">庫存管理 · 手動調整</span></div>
+      </header>
+      <div class="records-content">
+        <p class="setting-section-desc" style="margin-bottom:14px;">
+          系統會按日期自動扣減每日劑量。此頁按鈕供你快速修正。
+        </p>
+        ${rows || '<div class="empty">目前沒有補給品。</div>'}
+      </div>
+    </div>`;
+}
+
+function updateStockRow(key) {
+  const s = getSupp(key);
+  const row = document.querySelector(`.supp-row[data-key="${key}"]`);
+  if (!row || !s) return;
+  const stockEl = row.querySelector('.supp-stock');
+  if (stockEl) stockEl.textContent = s.stock;
+  const metaEl = row.querySelector('.supp-meta');
+  if (metaEl) {
+    const perPill = s.perPillAmount > 0 ? s.perPillAmount + ' ' + s.amountUnit : '—';
+    metaEl.textContent = `每粒 ${perPill} · 每劑 ${s.dosePills} ${s.unit} · 可食 ${dosesAvailable(s)} 次`;
+  }
+}
+
+/* ============================================================
+   購買計劃頁
+   ============================================================ */
+function renderPlanPage() {
+  const cards = state.supplements.map(s => {
+    const needed = planPills(s);
+    const need = Math.max(0, needed - s.stock);
+    const bottles = planBottles(s, s.bottlePills);
+    const totalAfter = s.stock + bottles * s.bottlePills;
+    let result;
+    if (need <= 0) {
+      const extraDays = Math.floor((s.stock - needed) / Math.max(1, dailyPills(s)));
+      result = `<b style="color:var(--accent)">庫存充足</b>，還可多食約 ${extraDays} 天（超過 ${s.planMonths} 個月目標）`;
+    } else {
+      result = `建議買 <b>${bottles}</b> 樽 · 到貨後共 <b>${totalAfter}</b> ${esc(s.unit)}，可食約 ${Math.floor(totalAfter / Math.max(1, dailyPills(s)))} 天`;
+    }
+    return `
+      <div class="plan-card" data-key="${s.key}">
+        <div class="plan-head"><span class="supp-dot" style="background:${s.color}"></span><span class="plan-name">${esc(s.name)}</span></div>
+        <div class="plan-meta">現有 <b>${s.stock}</b> ${esc(s.unit)} · 每日 ${dailyPills(s)} ${esc(s.unit)}</div>
+        <div class="plan-meta">${s.planMonths} 個月需 <b>${needed}</b> ${esc(s.unit)}（每樽 ${s.bottlePills} ${esc(s.unit)}）</div>
+        <div class="plan-result">${result}</div>
+        <button class="done-btn" data-act="open-price" data-key="${s.key}" style="width:100%;margin-top:12px;padding:11px;">格價及購買 →</button>
+      </div>`;
+  }).join('');
+  $('#app').innerHTML = `
+    <div class="page">
+      <header class="page-header"><div class="page-header-left">${brandHTML()}<span class="page-subtitle">購買計劃</span></div></header>
+      <div class="page-content">
+        <p class="setting-section-desc" style="margin-bottom:14px;">每項的庫存月數可獨立設定（可在格價頁或設定頁修改）。</p>
+        ${cards || '<div class="empty">目前沒有補給品。</div>'}
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   格價頁（新增「需要庫存劑量幾個月」）
+   ============================================================ */
+function renderPricePage() {
+  const s = getSupp(state.activeSupplementKey);
+  if (!s) { state.page = 'plan'; render(); return; }
+  const targetAmount = getTargetAmount(s);
+  const offers = getAllOffers(s);
+  const selectedId = s.selectedOfferId || 'main';
+  const cards = offers.map(o => {
+    const info = offerDoseInfo(o, s);
+    const selected = o.id === selectedId;
+    return `
+      <div class="offer-card ${selected ? 'selected' : ''}" data-offer-id="${o.id}">
+        <div class="offer-head"><span class="offer-radio"></span><span class="offer-name">${esc(o.name)}</span></div>
+        <div class="offer-detail">${o.pillsPerBottle} ${esc(s.unit)}/樽 · ${o.amountPerPill} ${esc(o.amountUnit || s.amountUnit)}/粒 · $${Number(o.price).toFixed(2)}/樽</div>
+        <div class="offer-cost">每劑需 <b>${info.pillsNeeded}</b> ${esc(s.unit)} · 每劑成本 <b>$${info.costPerDose.toFixed(2)}</b></div>
+        ${o.url ? `<a class="offer-url" href="${esc(o.url)}" target="_blank" rel="noopener">前往網站 →</a>` : ''}
+      </div>`;
+  }).join('');
+  const selOffer = offers.find(o => o.id === selectedId) || offers[0];
+  const needed = planPills(s);
+  const need = Math.max(0, needed - s.stock);
+  const suggestedBottles = need > 0 ? Math.ceil(need / selOffer.pillsPerBottle) : 1;
+  const totalPills = suggestedBottles * selOffer.pillsPerBottle;
+  const totalPrice = suggestedBottles * selOffer.price;
+
+  $('#app').innerHTML = `
+    <div class="price-page">
+      <header class="price-header">
+        <div class="page-header-left">${brandHTML()}<span class="page-subtitle">格價</span></div>
+        <button class="records-btn" data-act="open-price-settings" data-key="${s.key}" style="font-size:11px;padding:6px 10px;">⚙ 每劑目標</button>
+      </header>
+      <div class="price-sticky">
+        <div class="price-sticky-title">${esc(s.name)}</div>
+        <div class="price-sticky-info">每劑目標：<b>${fmtDoseTarget(s)}</b></div>
+      </div>
+      <div class="price-content">
+        <p class="setting-section-desc" style="margin-bottom:12px;">選擇一個供應商（點擊卡片選取）：</p>
+        ${cards}
+        <button class="add-item-btn" data-act="add-offer" data-key="${s.key}">+ 新增同類補給品格價</button>
+
+        <div class="purchase-summary">
+          <div class="ps-row"><span>所選供應商</span><b>${esc(selOffer.name)}</b></div>
+          <div class="ps-row"><span>每樽</span><b>$${Number(selOffer.price).toFixed(2)} · ${selOffer.pillsPerBottle} ${esc(s.unit)}</b></div>
+          <div class="ps-row">
+            <span>需要庫存劑量</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input class="months-input" type="number" min="1" max="24" value="${s.planMonths}" data-plan-months-input>
+              <span style="color:var(--muted);font-size:11px;">個月</span>
+            </div>
+          </div>
+          <div class="ps-row"><span>建議購買</span><input class="bottle-input" type="number" min="1" max="99" value="${suggestedBottles}" data-bottle-input></div>
+          <div class="ps-row"><span>到貨後總數</span><b class="accent">${s.stock + totalPills} ${esc(s.unit)}</b></div>
+          <div class="ps-row"><span>預估總價</span><b>$${totalPrice.toFixed(2)}</b></div>
+        </div>
+
+        <button class="done-btn" data-act="confirm-purchase" data-key="${s.key}" style="width:100%;margin-top:16px;padding:14px;font-size:14px;">確定購買</button>
+        <button class="back-btn" data-act="back-to-plan" style="width:100%;margin-top:10px;padding:12px;">← 返回購買計劃</button>
+      </div>
+    </div>`;
+  bindPriceEvents();
+  bindBottleInput(s, selOffer);
+  bindPlanMonthsInput(s);
+}
+
+function bindPriceEvents() {
+  document.querySelectorAll('.offer-card[data-offer-id]').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('a') || e.target.closest('button')) return;
+      const s = getSupp(state.activeSupplementKey);
+      if (!s) return;
+      s.selectedOfferId = card.dataset.offerId;
+      saveData();
+      renderPricePage();
+    });
+  });
+}
+function bindBottleInput(s, selOffer) {
+  const input = document.querySelector('[data-bottle-input]');
+  if (!input) return;
+  input.addEventListener('change', () => {
+    let v = parseInt(input.value, 10);
+    if (!v || v < 1) v = 1;
+    if (v > 99) v = 99;
+    input.value = v;
+    const summary = input.closest('.purchase-summary');
+    if (summary) {
+      const totalPills = v * selOffer.pillsPerBottle, totalPrice = v * selOffer.price;
+      const rows = summary.querySelectorAll('.ps-row');
+      if (rows[4]) rows[4].querySelector('b').textContent = `${s.stock + totalPills} ${s.unit}`;
+      if (rows[5]) rows[5].querySelector('b').textContent = `$${totalPrice.toFixed(2)}`;
+    }
+  });
+}
+function bindPlanMonthsInput(s) {
+  const input = document.querySelector('[data-plan-months-input]');
+  if (!input) return;
+  input.addEventListener('change', () => {
+    let v = parseInt(input.value, 10);
+    if (!v || v < 1) v = 1;
+    if (v > 24) v = 24;
+    input.value = v;
+    s.planMonths = v;
+    saveData();
+    renderPricePage();
+    toast(`已更新需要庫存劑量為 ${v} 個月`);
+  });
+}
+
+/* ============================================================
+   收貨頁（四格修改 + 修改按鈕）
+   ============================================================ */
+function renderReceivePage() {
+  const pending = state.purchases.filter(p => p.status === 'pending');
+  const byKey = {};
+  pending.forEach(p => { if (!byKey[p.supplementKey]) byKey[p.supplementKey] = []; byKey[p.supplementKey].push(p); });
+
+  const cards = Object.entries(byKey).map(([key, list]) => {
+    const s = getSupp(key);
+    if (!s) return '';
+    const totalPills = list.reduce((sum, p) => sum + p.bottles * p.pillsPerBottle, 0);
+    const totalBottles = list.reduce((sum, p) => sum + p.bottles, 0);
+    const dates = list.map(p => p.arriveDate).filter(Boolean).sort();
+    const earliest = dates[0] || '';
+    const maxVal = s.stock + totalPills;
+    const stockPct = maxVal > 0 ? (s.stock / maxVal) * 100 : 0;
+    const incomingPct = maxVal > 0 ? (totalPills / maxVal) * 100 : 0;
+    const afterDays = Math.floor(maxVal / Math.max(1, dailyPills(s)));
+    const currentDays = Math.floor(s.stock / Math.max(1, dailyPills(s)));
+
+    const items = list.map(p => `
+      <div class="receive-item">
+        <span class="ri-name">${esc(p.offerName)} · ${p.bottles} 樽</span>
+        <span class="ri-date">${esc(p.arriveDate || '未設定')}</span>
+        <div class="ri-btns">
+          <button class="ri-btn edit" data-act="edit-purchase" data-id="${p.id}">修改</button>
+          <button class="ri-btn receive" data-act="mark-received" data-id="${p.id}">收貨</button>
+        </div>
+      </div>`).join('');
+
+    return `
+      <div class="receive-card">
+        <div class="receive-head"><span class="supp-dot" style="background:${s.color}"></span><span class="receive-name">${esc(s.name)}</span></div>
+        <div class="receive-meta">到貨 ${totalPills} ${esc(s.unit)}（${totalBottles} 樽）· 預計最早 ${esc(earliest || '—')}</div>
+        <div class="receive-bar-wrap">
+          <div class="receive-bar">
+            <div class="receive-bar-stock" style="width:${stockPct}%;background:${s.color}"></div>
+            <div class="receive-bar-incoming" style="width:${incomingPct}%;background:${s.color}cc"></div>
+          </div>
+          <div class="receive-bar-labels">
+            <span>現有 ${s.stock} ${esc(s.unit)}</span>
+            <span>到貨後 ${maxVal} ${esc(s.unit)}</span>
+          </div>
+        </div>
+        <div class="receive-summary">
+          <div class="receive-summary-item">目前有嘅總量<b>${s.stock} ${esc(s.unit)}</b></div>
+          <div class="receive-summary-item">現有可食天<b>${currentDays} 天</b></div>
+          <div class="receive-summary-item">入貨後嘅總量<b>${maxVal} ${esc(s.unit)}</b></div>
+          <div class="receive-summary-item">入貨後可食天<b>${afterDays} 天</b></div>
+        </div>
+        <div class="receive-actions">${items}</div>
+      </div>`;
+  }).join('');
+
+  $('#app').innerHTML = `
+    <div class="page">
+      <header class="page-header"><div class="page-header-left">${brandHTML()}<span class="page-subtitle">收貨 · 待入庫清單</span></div></header>
+      <div class="receive-content">
+        ${cards || '<div class="empty">目前沒有待收貨的項目。<br>請到「購買計劃」進行採購。</div>'}
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   設定頁
+   ============================================================ */
+function renderSettingsPage() {
+  if (state.isEditingItems) buildEditItemsView();
+  else buildSettingsView();
+}
+
+function buildSettingsView() {
+  const dragRows = state.homeOrder.map(key => {
+    const s = getSupp(key);
+    if (!s) return '';
+    const vis = state.homeVisible[key] !== false;
+    return `
+      <div class="drag-item" draggable="true" data-key="${key}">
+        <span class="drag-handle">≡</span>
+        <span class="drag-dot" style="background:${s.color}"></span>
+        <span class="drag-name">${esc(s.name)}</span>
+        <button class="toggle ${vis ? 'on' : ''}" data-act="toggle-visible" data-key="${key}"></button>
+      </div>`;
+  }).join('');
+
+  // 1.3 每劑劑量：二選一（幾多粒 / 幾多有效含量）
+  const doseRows = state.supplements.map(s => {
+    const isAmount = s.doseMode === 'amount';
+    const modeLabel = isAmount ? '有效含量' : '粒數';
+    const value = isAmount ? (s.targetAmount || 0) : s.dosePills;
+    const unitLabel = isAmount ? s.amountUnit : s.unit;
+    return `
+      <div class="goal-input-row">
+        <span class="drag-dot" style="background:${s.color}"></span>
+        <span class="gir-name">${esc(s.name)}</span>
+        <button class="dose-mode-mini ${isAmount ? 'amount' : ''}" data-act="toggle-dose-mode" data-key="${s.key}" title="切換輸入模式">${modeLabel}</button>
+        <input class="gir-input" type="number" data-dose-input="${s.key}" data-mode="${s.doseMode}" value="${value}" step="${isAmount ? '0.01' : '1'}" min="0">
+        <span class="gir-unit">${unitLabel}/劑</span>
+      </div>`;
+  }).join('');
+
+  // 1.4 庫存月數：每項可改 + 統一修改
+  const monthRows = state.supplements.map(s => `
+    <div class="goal-input-row">
+      <span class="drag-dot" style="background:${s.color}"></span>
+      <span class="gir-name">${esc(s.name)}</span>
+      <input class="gir-input" type="number" data-plan-months-setting="${s.key}" value="${s.planMonths}" min="1" max="24" step="1">
+      <span class="gir-unit">個月</span>
+    </div>`).join('');
+
+  $('#app').innerHTML = `
+    <div class="page">
+      <header class="page-header"><div class="page-header-left">${brandHTML()}<span class="page-subtitle">設定</span></div></header>
+      <div class="page-content">
+        <div class="setting-section-title"><span>1.1 首頁棒形圖順序</span><button class="back-btn" data-act="edit-items">編輯補給品</button></div>
+        <p class="setting-section-desc">長按或拖動 ≡ 手把可自由排列首頁順序。</p>
+        <div class="drag-list" id="dragList">${dragRows}</div>
+
+        <div class="setting-section-title"><span>1.2 顯示或隱藏</span></div>
+        <p class="setting-section-desc">用右側開關可單獨控制每一項是否顯示於首頁。</p>
+
+        <div class="setting-section-title"><span>1.3 每劑劑量（二選一）</span></div>
+        <p class="setting-section-desc">
+          點左側「粒數 / 有效含量」按鈕切換輸入模式：
+          <br>· 粒數：直接輸入每劑食幾多粒
+          <br>· 有效含量：輸入每劑需要幾多有效含量，系統自動計算粒數（每粒含量需在編輯補給品中設定）
+        </p>
+        ${doseRows}
+
+        <div class="setting-section-title">
+          <span>1.4 庫存月數</span>
+          <button class="back-btn" data-act="unified-plan-months">統一修改</button>
+        </div>
+        <p class="setting-section-desc">設定每項補給品要維持幾個月的庫存。此值會影響購買計劃與首頁棒形圖的「全滿」標準。</p>
+        ${monthRows}
+        <div style="height:30px"></div>
+      </div>
+    </div>`;
+  bindDragAndDrop();
+}
+
+function buildEditItemsView() {
+  const rows = state.supplements.map(s => `
+    <div class="edit-row">
+      <input class="edit-color" type="color" data-item-color="${s.key}" value="${s.color}" title="改變顏色">
+      <input class="edit-input" data-item-name="${s.key}" value="${esc(s.name)}" placeholder="名稱">
+      <input class="edit-input edit-unit" data-item-unit="${s.key}" value="${esc(s.unit)}" placeholder="單位" maxlength="3">
+      <button class="edit-btn-small detail" data-act="open-detail" data-key="${s.key}" title="詳細設定">⚙</button>
+      <button class="edit-btn-small del" data-act="del-item" data-key="${s.key}">🗑</button>
+    </div>`).join('');
+  $('#app').innerHTML = `
+    <div class="page">
+      <header class="page-header"><div class="page-header-left">${brandHTML()}<span class="page-subtitle">編輯補給品</span></div></header>
+      <div class="page-content">
+        <p class="setting-section-desc">可修改名稱、顏色、單位。點擊 ⚙ 可設定每樽粒數、每粒有效含量（mg/g）等詳細資料。</p>
+        <div class="edit-list">${rows}</div>
+        <button class="add-item-btn" data-act="add-item">+ 新增補給品</button>
+        <button class="done-btn" data-act="exit-edit-items" style="margin-top:20px;width:100%;padding:14px;font-size:15px;">✓ 完成並返回</button>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   拖拽排序
+   ============================================================ */
+function bindDragAndDrop() {
+  const list = $('#dragList');
+  if (!list) return;
+  let dragEl = null;
+  list.querySelectorAll('.drag-item').forEach(item => {
+    item.addEventListener('dragstart', e => {
+      dragEl = item;
+      item.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', item.dataset.key); } catch (_) {}
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging');
+      list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('drag-over'));
+      dragEl = null;
+    });
+    item.addEventListener('dragover', e => {
+      e.preventDefault();
+      if (!dragEl || dragEl === item) return;
+      item.classList.add('drag-over');
+    });
+    item.addEventListener('dragleave', () => { item.classList.remove('drag-over'); });
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      item.classList.remove('drag-over');
+      if (!dragEl || dragEl === item) return;
+      const fromKey = dragEl.dataset.key, toKey = item.dataset.key;
+      const order = state.homeOrder.slice();
+      const fi = order.indexOf(fromKey), ti = order.indexOf(toKey);
+      if (fi < 0 || ti < 0) return;
+      order.splice(fi, 1); order.splice(ti, 0, fromKey);
+      state.homeOrder = order; saveData(); buildSettingsView(); toast('已更新首頁順序');
+    });
+  });
+  list.querySelectorAll('.drag-item').forEach(item => {
+    const handle = item.querySelector('.drag-handle');
+    if (!handle) return;
+    let si = -1, ci = -1, dr = false;
+    const ts = e => {
+      if (e.touches.length !== 1) return;
+      si = ci = state.homeOrder.indexOf(item.dataset.key);
+      dr = true;
+      item.classList.add('dragging');
+      e.preventDefault();
+    };
+    const tm = e => {
+      if (!dr) return;
+      const y = e.touches[0].clientY;
+      const items = [...list.querySelectorAll('.drag-item')];
+      items.forEach(i => i.classList.remove('drag-over'));
+      let target = null;
+      items.forEach(i => {
+        const r = i.getBoundingClientRect();
+        if (y >= r.top && y <= r.bottom) target = i;
+      });
+      if (target && target !== item) {
+        target.classList.add('drag-over');
+        ci = state.homeOrder.indexOf(target.dataset.key);
+      }
+    };
+    const te = () => {
+      if (!dr) return;
+      dr = false;
+      item.classList.remove('dragging');
+      list.querySelectorAll('.drag-item').forEach(i => i.classList.remove('drag-over'));
+      if (si >= 0 && ci >= 0 && si !== ci) {
+        const order = state.homeOrder.slice();
+        const [mv] = order.splice(si, 1);
+        order.splice(ci, 0, mv);
+        state.homeOrder = order;
+        saveData(); buildSettingsView(); toast('已更新首頁順序');
+      }
+    };
+    handle.addEventListener('touchstart', ts, { passive: false });
+    handle.addEventListener('touchmove', tm, { passive: false });
+    handle.addEventListener('touchend', te);
+    handle.addEventListener('touchcancel', te);
+  });
+}
+
+/* ============================================================
+   事件：click
+   ============================================================ */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+
+  if (act === 'go-home') { state.page = 'home'; state.activeSupplementKey = null; render(); return; }
+  if (act === 'go-records') { state.page = 'records'; state.activeSupplementKey = null; render(); return; }
+  if (act === 'go-plan') { state.page = 'plan'; state.activeSupplementKey = null; render(); return; }
+  if (act === 'go-receive') { state.page = 'receive'; state.activeSupplementKey = null; render(); return; }
+  if (act === 'go-settings') { state.page = 'settings'; state.isEditingItems = false; render(); return; }
+
+  if (act === 'stock-change') {
+    const s = getSupp(el.dataset.key);
+    if (!s) return;
+    const v = parseInt(el.dataset.val, 10);
+    if (!v) return;
+    s.stock = Math.max(0, s.stock + v);
+    saveData();
+    updateStockRow(el.dataset.key);
+    return;
+  }
+
+  if (act === 'open-price') {
+    state.activeSupplementKey = el.dataset.key;
+    state.page = 'price';
+    render();
+    return;
+  }
+  if (act === 'back-to-plan') {
+    state.page = 'plan';
+    state.activeSupplementKey = null;
+    render();
+    return;
+  }
+
+  if (act === 'open-price-settings') {
+    const s = getSupp(el.dataset.key);
+    if (s) openPriceSettingsModal(s);
+    return;
+  }
+
+  if (act === 'add-offer') {
+    const s = getSupp(el.dataset.key);
+    if (s) showAddOfferForm(s);
+    return;
+  }
+  if (act === 'save-offer') { saveNewOffer(); return; }
+  if (act === 'cancel-offer') {
+    document.getElementById('addOfferForm')?.remove();
+    return;
+  }
+
+  if (act === 'confirm-purchase') {
+    const s = getSupp(el.dataset.key);
+    if (!s) return;
+    const input = document.querySelector('[data-bottle-input]');
+    let bottles = parseInt(input?.value, 10) || 0;
+    if (bottles <= 0) { toast('購買樽數必須大於 0'); return; }
+    const selOffer = getSelectedOffer(s);
+    const dateStr = prompt('請輸入預計到貨日期（YYYY-MM-DD）：', toDateStr(addDays(todayDate(), 14)));
+    if (!dateStr) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) { toast('日期格式不正確，請用 YYYY-MM-DD'); return; }
+    state.purchases.push({
+      id: uid(),
+      supplementKey: s.key,
+      offerId: selOffer.id,
+      offerName: selOffer.name,
+      price: selOffer.price,
+      pillsPerBottle: selOffer.pillsPerBottle,
+      bottles,
+      arriveDate: dateStr,
+      status: 'pending',
+      createdAt: Date.now()
+    });
+    saveData();
+    toast('已加入收貨清單');
+    state.page = 'receive';
+    state.activeSupplementKey = null;
+    render();
+    return;
+  }
+
+  if (act === 'mark-received') {
+    const p = state.purchases.find(x => x.id === el.dataset.id);
+    if (!p) return;
+    const s = getSupp(p.supplementKey);
+    if (!s) return;
+    if (!confirm(`確認已收到 ${p.offerName} × ${p.bottles} 樽？\n入庫後 ${s.name} 會增加 ${p.bottles * p.pillsPerBottle} ${s.unit}。`)) return;
+    s.stock += p.bottles * p.pillsPerBottle;
+    p.status = 'received';
+    saveData();
+    toast(`已入庫 ${p.bottles * p.pillsPerBottle} ${s.unit}`);
+    render();
+    return;
+  }
+  if (act === 'edit-purchase') {
+    const p = state.purchases.find(x => x.id === el.dataset.id);
+    if (p) openEditPurchaseModal(p);
+    return;
+  }
+
+  if (act === 'toggle-visible') {
+    const key = el.dataset.key;
+    if (!key) return;
+    state.homeVisible[key] = state.homeVisible[key] === false;
+    saveData();
+    buildSettingsView();
+    return;
+  }
+
+  if (act === 'toggle-dose-mode') {
+    const s = getSupp(el.dataset.key);
+    if (!s) return;
+    if (s.doseMode === 'pill') {
+      s.doseMode = 'amount';
+      s.targetAmount = s.dosePills * s.perPillAmount;
+    } else {
+      s.doseMode = 'pill';
+      if (s.perPillAmount > 0 && s.targetAmount > 0) {
+        s.dosePills = Math.max(1, Math.ceil(s.targetAmount / s.perPillAmount));
+      }
+    }
+    saveData();
+    buildSettingsView();
+    return;
+  }
+
+  if (act === 'unified-plan-months') {
+    openUnifiedMonthsModal();
+    return;
+  }
+
+  if (act === 'edit-items') { state.isEditingItems = true; renderSettingsPage(); return; }
+  if (act === 'exit-edit-items') { state.isEditingItems = false; renderSettingsPage(); return; }
+  if (act === 'open-detail') {
+    const s = getSupp(el.dataset.key);
+    if (s) openSupplementDetailModal(s);
+    return;
+  }
+  if (act === 'add-item') {
+    const newKey = 'supp_' + Date.now();
+    state.supplements.push({
+      key: newKey, name: '新補給品', color: '#8a94a6', unit: '粒', stock: 0,
+      dosePills: 1, perPillAmount: 0, amountUnit: 'mg',
+      dailyDoses: 1, bottlePills: 100, price: 0, url: '',
+      offers: [], selectedOfferId: 'main', lastDeducted: toDateStr(todayDate()),
+      doseMode: 'pill', targetAmount: 0, planMonths: 6
+    });
+    state.homeOrder.push(newKey);
+    state.homeVisible[newKey] = true;
+    saveData();
+    buildEditItemsView();
+    return;
+  }
+  if (act === 'del-item') {
+    const key = el.dataset.key;
+    if (confirm('確定刪除此補給品？相關購買記錄亦會一併移除。')) {
+      state.supplements = state.supplements.filter(s => s.key !== key);
+      state.homeOrder = state.homeOrder.filter(k => k !== key);
+      delete state.homeVisible[key];
+      state.purchases = state.purchases.filter(p => p.supplementKey !== key);
+      saveData();
+      buildEditItemsView();
+    }
+    return;
+  }
+});
+
+/* ============================================================
+   事件：change
+   ============================================================ */
+document.addEventListener('change', e => {
+  const colorInp = e.target.closest('[data-item-color]');
+  if (colorInp) {
+    const s = getSupp(colorInp.dataset.itemColor);
+    if (s) { s.color = colorInp.value; saveData(); toast('已更新顏色'); }
+    return;
+  }
+  const unitInp = e.target.closest('[data-item-unit]');
+  if (unitInp) {
+    const s = getSupp(unitInp.dataset.itemUnit);
+    if (s) { s.unit = unitInp.value.trim() || s.unit; saveData(); toast('已更新單位'); }
+    return;
+  }
+  const nameInp = e.target.closest('[data-item-name]');
+  if (nameInp) {
+    const s = getSupp(nameInp.dataset.itemName);
+    if (s) { s.name = nameInp.value.trim() || s.name; saveData(); }
+    return;
+  }
+
+  // 1.3 每劑劑量（依 mode 儲存）
+  const doseInp = e.target.closest('[data-dose-input]');
+  if (doseInp) {
+    const s = getSupp(doseInp.dataset.doseInput);
+    if (!s) return;
+    const mode = doseInp.dataset.mode;
+    const v = Math.max(0, parseFloat(doseInp.value) || 0);
+    if (mode === 'amount') {
+      s.doseMode = 'amount';
+      s.targetAmount = v;
+      if (s.perPillAmount > 0 && v > 0) {
+        s.dosePills = Math.max(1, Math.ceil(v / s.perPillAmount));
+      }
+    } else {
+      s.doseMode = 'pill';
+      s.dosePills = Math.max(1, Math.round(v));
+      s.targetAmount = s.dosePills * s.perPillAmount;
+    }
+    saveData();
+    buildSettingsView();
+    return;
+  }
+
+  // 1.4 庫存月數（單項）
+  const monthsInp = e.target.closest('[data-plan-months-setting]');
+  if (monthsInp) {
+    const s = getSupp(monthsInp.dataset.planMonthsSetting);
+    if (!s) return;
+    let v = parseInt(monthsInp.value, 10) || 6;
+    if (v < 1) v = 1;
+    if (v > 24) v = 24;
+    s.planMonths = v;
+    monthsInp.value = v;
+    saveData();
+    toast(`已更新 ${s.name} 庫存月數為 ${v} 個月`);
+    return;
+  }
+});
+
+/* ============================================================
+   Modal：格價頁右上角「每劑目標」（二選一）
+   ============================================================ */
+function openPriceSettingsModal(s) {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  const currentMode = s.doseMode === 'amount' ? 'amount' : 'pill';
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">每劑目標 · ${esc(s.name)}</span>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <div class="radio-option ${currentMode === 'pill' ? 'active' : ''}" data-option="pill">
+          <span class="radio-dot"></span>
+          <span>每次一粒</span>
+        </div>
+        <div class="radio-option ${currentMode === 'amount' ? 'active' : ''}" data-option="amount">
+          <span class="radio-dot"></span>
+          <span>畀我修改需要有效含量</span>
+        </div>
+      </div>
+      <div id="amountInputWrap" style="display:${currentMode === 'amount' ? 'flex' : 'none'};flex-direction:column;gap:6px;margin-bottom:12px;">
+        <label style="font-size:12px;color:var(--muted);">每劑需要有效含量（${esc(s.amountUnit)}）</label>
+        <input type="number" id="psTargetAmount" step="0.01" value="${s.targetAmount || (s.dosePills * s.perPillAmount) || 0}" style="background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;">
+        <div class="modal-hint">每粒 ${s.perPillAmount} ${esc(s.amountUnit)}，系統會自動算出需要幾多粒。</div>
+      </div>
+      <button class="done-btn" id="psSave" style="width:100%;padding:12px;">儲存</button>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  let selectedMode = currentMode;
+  overlay.addEventListener('click', e => { if (e.target === overlay || e.target.closest('[data-close]')) overlay.remove(); });
+  overlay.querySelectorAll('.radio-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      overlay.querySelectorAll('.radio-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      selectedMode = opt.dataset.option;
+      document.getElementById('amountInputWrap').style.display = selectedMode === 'amount' ? 'flex' : 'none';
+    });
+  });
+
+  document.getElementById('psSave').addEventListener('click', () => {
+    if (selectedMode === 'pill') {
+      s.doseMode = 'pill';
+      s.dosePills = 1;
+      if (s.perPillAmount > 0) s.targetAmount = s.perPillAmount;
+    } else {
+      const amount = parseFloat(document.getElementById('psTargetAmount').value) || 0;
+      if (amount <= 0) { toast('請輸入有效含量'); return; }
+      s.doseMode = 'amount';
+      s.targetAmount = amount;
+      if (s.perPillAmount > 0) {
+        s.dosePills = Math.max(1, Math.ceil(amount / s.perPillAmount));
+      }
+    }
+    saveData();
+    overlay.remove();
+    renderPricePage();
+    toast('已更新每劑目標');
+  });
+}
+
+/* ============================================================
+   Modal：統一修改庫存月數
+   ============================================================ */
+function openUnifiedMonthsModal() {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">統一修改庫存月數</span>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-field">
+        <label>套用到所有補給品的月數</label>
+        <input type="number" id="unifiedMonths" min="1" max="24" value="6">
+        <div class="modal-hint">確定後會把全部 ${state.supplements.length} 個補給品都設為此月數。</div>
+      </div>
+      <button class="done-btn" id="unifiedSave" style="width:100%;padding:12px;">套用到全部</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay || e.target.closest('[data-close]')) overlay.remove(); });
+  document.getElementById('unifiedSave').addEventListener('click', () => {
+    let v = parseInt(document.getElementById('unifiedMonths').value, 10) || 6;
+    if (v < 1) v = 1;
+    if (v > 24) v = 24;
+    state.supplements.forEach(s => s.planMonths = v);
+    saveData();
+    overlay.remove();
+    buildSettingsView();
+    toast(`已把全部補給品設為 ${v} 個月`);
+  });
+}
+
+/* ============================================================
+   Modal：編輯補給品詳細
+   ============================================================ */
+function openSupplementDetailModal(s) {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">${esc(s.name)}</span>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-field">
+        <label>每樽粒數</label>
+        <input type="number" id="dPills" min="1" value="${s.bottlePills}">
+      </div>
+      <div class="modal-field">
+        <label>每粒有效含量</label>
+        <input type="number" step="0.01" id="dPerPill" value="${s.perPillAmount}">
+      </div>
+      <div class="modal-field">
+        <label>有效含量單位</label>
+        <select id="dUnit">
+          <option value="mg" ${s.amountUnit === 'mg' ? 'selected' : ''}>mg</option>
+          <option value="g" ${s.amountUnit === 'g' ? 'selected' : ''}>g</option>
+        </select>
+      </div>
+      <button class="done-btn" id="dSave" style="width:100%;padding:12px;margin-top:10px;">儲存</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay || e.target.closest('[data-close]')) overlay.remove(); });
+  document.getElementById('dSave').addEventListener('click', () => {
+    const pills = Math.max(1, parseInt(document.getElementById('dPills').value, 10) || s.bottlePills);
+    const perPill = Math.max(0, parseFloat(document.getElementById('dPerPill').value) || 0);
+    const unit = document.getElementById('dUnit').value;
+    s.bottlePills = pills;
+    s.perPillAmount = perPill;
+    s.amountUnit = unit;
+    if (s.doseMode === 'pill') s.targetAmount = s.dosePills * perPill;
+    saveData();
+    overlay.remove();
+    buildEditItemsView();
+    toast('已更新補給品資料');
+  });
+}
+
+/* ============================================================
+   Modal：修改購買記錄
+   ============================================================ */
+function openEditPurchaseModal(p) {
+  const s = getSupp(p.supplementKey);
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">修改購買 · ${esc(p.offerName)}</span>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-field">
+        <label>購買樽數</label>
+        <input type="number" id="epBottles" min="1" max="99" value="${p.bottles}">
+        <div class="modal-hint">每樽 ${p.pillsPerBottle} ${esc(s?.unit || '粒')}，共 ${p.bottles * p.pillsPerBottle} ${esc(s?.unit || '粒')}</div>
+      </div>
+      <div class="modal-field">
+        <label>預計到貨日期</label>
+        <input type="date" id="epDate" value="${p.arriveDate}">
+      </div>
+      <button class="done-btn" id="epSave" style="width:100%;padding:12px;margin-top:6px;">儲存</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay || e.target.closest('[data-close]')) overlay.remove(); });
+  document.getElementById('epSave').addEventListener('click', () => {
+    const bottles = Math.max(1, Math.min(99, parseInt(document.getElementById('epBottles').value, 10) || 1));
+    const date = document.getElementById('epDate').value;
+    if (!date) { toast('請選擇日期'); return; }
+    p.bottles = bottles;
+    p.arriveDate = date;
+    saveData();
+    overlay.remove();
+    renderReceivePage();
+    toast('已更新購買記錄');
+  });
+}
+
+/* ============================================================
+   新增格價表單
+   ============================================================ */
+function showAddOfferForm(s) {
+  document.getElementById('addOfferForm')?.remove();
+  const form = document.createElement('div');
+  form.id = 'addOfferForm';
+  form.className = 'add-offer-form';
+  form.innerHTML = `
+    <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">新增同類補給品（用於格價）</div>
+    <input id="newOfferUrl" placeholder="貼上網站連結（會自動提取名稱及每樽粒數）">
+    <div class="url-hint" id="urlHint"></div>
+    <input id="newOfferName" placeholder="產品 / 品牌名稱">
+    <div class="aof-row">
+      <input id="newOfferPills" type="number" placeholder="每樽粒數">
+      <input id="newOfferPrice" type="number" step="0.01" placeholder="價錢 $">
+    </div>
+    <div class="aof-row">
+      <input id="newOfferAmount" type="number" step="0.01" placeholder="每粒有效含量">
+      <select id="newOfferAmountUnit">
+        <option value="mg" selected>mg</option>
+        <option value="g">g</option>
+      </select>
+    </div>
+    <div class="modal-hint">有效含量單位預設為 mg，可切換為 g。</div>
+    <div style="display:flex;gap:8px;margin-top:4px;">
+      <button class="done-btn" data-act="save-offer" style="flex:1;">儲存</button>
+      <button class="back-btn" data-act="cancel-offer" style="flex:1;">取消</button>
+    </div>`;
+  const anchor = document.querySelector('.price-content .add-item-btn');
+  if (anchor) anchor.parentNode.insertBefore(form, anchor);
+
+  const urlInput = document.getElementById('newOfferUrl');
+  const hint = document.getElementById('urlHint');
+  const nameInput = document.getElementById('newOfferName');
+  const pillsInput = document.getElementById('newOfferPills');
+
+  urlInput?.addEventListener('input', () => {
+    const url = urlInput.value.trim();
+    if (!url) { hint.textContent = ''; return; }
+    const r = extractFromUrl(url);
+    if (r.pills) {
+      hint.textContent = `✓ 已識別：每樽約 ${r.pills} 粒`;
+      if (!pillsInput.value) pillsInput.value = r.pills;
+    } else {
+      hint.textContent = '（未能識別粒數，請手動輸入）';
+    }
+    if (r.name && !nameInput.value) {
+      nameInput.value = r.name;
+    }
+  });
+  urlInput?.focus();
+}
+
+function saveNewOffer() {
+  const s = getSupp(state.activeSupplementKey);
+  if (!s) return;
+  const url = document.getElementById('newOfferUrl')?.value.trim() || '';
+  let name = document.getElementById('newOfferName')?.value.trim();
+  const price = parseFloat(document.getElementById('newOfferPrice')?.value) || 0;
+  const pillsPerBottle = parseInt(document.getElementById('newOfferPills')?.value, 10) || 0;
+  const amountPerPill = parseFloat(document.getElementById('newOfferAmount')?.value) || 0;
+  const amountUnit = document.getElementById('newOfferAmountUnit')?.value || 'mg';
+
+  if (!name && url) {
+    const r = extractFromUrl(url);
+    if (r.name) name = r.name;
+  }
+  if (!name) { toast('請輸入名稱'); return; }
+  if (price <= 0) { toast('價錢必須大於 0'); return; }
+  if (pillsPerBottle <= 0) { toast('每樽粒數必須大於 0'); return; }
+  if (amountPerPill <= 0) { toast('每粒有效含量必須大於 0'); return; }
+
+  s.offers.push({ id: uid(), name, url, price, pillsPerBottle, amountPerPill, amountUnit });
+  saveData();
+  toast('已新增格價項目');
+  renderPricePage();
+}
+
+/* ============================================================
+   啟動
+   ============================================================ */
+loadData();
+render();
+(function showVersion() {
+  const el = document.getElementById('appVersion');
+  if (el) el.textContent = 'v4.0';
+})();
+</script>
+</body>
+</html>
