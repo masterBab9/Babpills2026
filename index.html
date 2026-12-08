@@ -23,7 +23,7 @@
   button{font-family:inherit;}
   #app{height:100%;}
 
-  /* ===== 品牌：改為銀灰白 ===== */
+  /* ===== 品牌：銀灰白 ===== */
   .brand-h1{margin:0;font-size:inherit;font-weight:inherit;line-height:1.2;flex:0 0 auto;}
   .brand-wrap{position:relative;display:inline-block;}
   .brand-gold{
@@ -47,7 +47,6 @@
   }
   @keyframes starTwinkle{0%,100%{opacity:0;}50%{opacity:1;filter:brightness(1.5);}}
 
-  /* ===== 右上角導航（保留原按鈕顏色與形狀） ===== */
   .global-nav{
     position:fixed;top:calc(var(--safe-top) + 42px);right:10px;
     display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;align-items:center;z-index:70;
@@ -83,7 +82,17 @@
   }
   .edit-btn:hover{border-color:var(--accent);color:var(--accent);}
 
-  /* ===== 主頁（棒形圖全滿 = 6 個月） ===== */
+  /* ===== 共用的「建議/每劑粒數」提示 ===== */
+  .dose-hint{
+    display:flex;flex-wrap:wrap;gap:2px 10px;
+    font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5;
+  }
+  .dose-hint.compact{font-size:10px;margin-top:2px;}
+  .dose-hint .dh-rec{color:#5cb8ff;}
+  .dose-hint .dh-rec b{color:#8fd3ff;font-weight:700;}
+  .dose-hint .dh-pill{color:var(--accent);}
+  .dose-hint .dh-pill b{color:var(--accent);font-weight:800;}
+
   .home-page{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(var(--safe-top) + 22px) 16px 24px;overflow:hidden;}
   .home-header{
     display:flex;justify-content:space-between;align-items:flex-start;
@@ -122,18 +131,16 @@
 
   .empty{text-align:center;padding:30px 20px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:12.5px;line-height:1.7;}
 
-  /* ===== 共用 ===== */
   .page{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:var(--safe-top);overflow-y:auto;}
   .page-header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 16px 12px;gap:12px;padding-right:200px;}
   .page-content{flex:1;padding:0 16px 120px;max-width:760px;margin:0 auto;width:100%;}
   .setting-section-title{font-size:13px;font-weight:700;color:var(--text);margin:18px 0 10px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:10px;}
   .setting-section-desc{font-size:11.5px;color:var(--muted);margin:0 0 12px;line-height:1.6;}
 
-  /* ===== 庫存頁 ===== */
   .records-content{padding:0 16px 120px;max-width:760px;margin:0 auto;width:100%;}
   .supp-row{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
-  .supp-row-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-  .supp-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto;}
+  .supp-row-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
+  .supp-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto;margin-top:4px;}
   .supp-info{flex:1;min-width:0;}
   .supp-name{font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;}
   .supp-meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
@@ -151,7 +158,6 @@
   .stock-btn.minus:hover{border-color:var(--danger);color:var(--danger);}
   .stock-btn.plus{color:var(--accent);}
 
-  /* ===== 購買計劃 ===== */
   .plan-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;}
   .plan-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
   .plan-name{font-size:13.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;}
@@ -160,7 +166,6 @@
   .plan-result{margin-top:10px;padding:10px 12px;background:var(--surface-2);border-radius:10px;font-size:12.5px;line-height:1.5;}
   .plan-result b{color:var(--accent);font-weight:800;font-size:15px;}
 
-  /* ===== 格價頁 ===== */
   .price-page{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;padding-top:calc(var(--safe-top) + 70px);}
   .price-header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 16px 8px;gap:12px;padding-right:200px;}
   .price-sticky{
@@ -190,6 +195,8 @@
   .offer-cost b{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums;}
   .offer-url{display:inline-block;margin-left:28px;margin-top:8px;font-size:11.5px;color:#5cb8ff;text-decoration:none;}
   .offer-url:hover{text-decoration:underline;}
+  .offer-pills-hint{font-size:11px;color:#5cb8ff;margin-left:28px;margin-top:4px;}
+  .offer-pills-hint b{color:#8fd3ff;font-weight:800;}
 
   .add-item-btn{
     width:100%;padding:13px;border-radius:12px;background:var(--surface-2);
@@ -230,7 +237,6 @@
   }
   .months-input:focus{border-color:var(--accent);}
 
-  /* ===== 收貨頁 ===== */
   .receive-content{padding:0 16px 140px;max-width:760px;margin:0 auto;width:100%;}
   .receive-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;}
   .receive-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
@@ -267,35 +273,35 @@
   .ri-btn.receive:hover{filter:brightness(1.1);}
   .ri-btn.edit:hover{border-color:var(--accent);color:var(--accent);}
 
-  /* ===== 設定頁 ===== */
   .drag-list{display:flex;flex-direction:column;gap:8px;}
-  .drag-item{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;transition:.15s;user-select:none;}
+  .drag-item{display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;transition:.15s;user-select:none;}
   .drag-item.dragging{opacity:.5;border-color:var(--accent);background:var(--surface-2);}
   .drag-item.drag-over{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
-  .drag-handle{flex:0 0 24px;font-size:16px;color:var(--muted);cursor:grab;text-align:center;line-height:1;}
+  .drag-handle{flex:0 0 24px;font-size:16px;color:var(--muted);cursor:grab;text-align:center;line-height:1;padding-top:2px;}
   .drag-handle:active{cursor:grabbing;}
-  .drag-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;}
-  .drag-name{flex:1;font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .drag-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;margin-top:5px;}
+  .drag-name{flex:1;font-size:13px;font-weight:600;min-width:0;line-height:1.35;overflow-wrap:anywhere;}
+  .drag-item .toggle{align-self:center;}
 
   .toggle{position:relative;flex:0 0 46px;width:46px;height:26px;border-radius:999px;cursor:pointer;background:var(--surface-2);border:1px solid var(--border);transition:.2s;}
   .toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s;}
   .toggle.on{background:rgba(182,255,60,.2);border-color:var(--accent);}
   .toggle.on::after{left:22px;background:var(--accent);}
 
-  .goal-input-row{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap;}
-  .gir-name{flex:1;font-size:12.5px;font-weight:600;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .goal-input-row{display:flex;align-items:flex-start;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap;}
+  .gir-name{flex:1;font-size:12.5px;font-weight:600;min-width:120px;overflow-wrap:anywhere;line-height:1.35;}
   .gir-input{
     flex:0 0 70px;width:70px;text-align:center;background:var(--surface-2);
     border:1px solid var(--border);border-radius:9px;color:var(--text);
     padding:8px 4px;font-size:13px;font-weight:700;font-family:inherit;
-    outline:none;font-variant-numeric:tabular-nums;
+    outline:none;font-variant-numeric:tabular-nums;margin-top:2px;
   }
   .gir-input:focus{border-color:var(--accent);}
-  .gir-unit{font-size:11px;color:var(--muted);flex:0 0 auto;}
+  .gir-unit{font-size:11px;color:var(--muted);flex:0 0 auto;margin-top:10px;}
   .dose-mode-mini{
     flex:0 0 auto;padding:6px 10px;border-radius:8px;border:1px solid var(--border);
     background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:700;
-    cursor:pointer;transition:.15s;white-space:nowrap;
+    cursor:pointer;transition:.15s;white-space:nowrap;margin-top:2px;
   }
   .dose-mode-mini:hover{border-color:var(--accent);color:var(--accent);}
   .dose-mode-mini.amount{background:rgba(92,184,255,.15);border-color:#5cb8ff;color:#5cb8ff;}
@@ -318,7 +324,6 @@
   .edit-btn-small.detail{color:#5cb8ff;}
   .edit-btn-small.detail:hover{background:rgba(92,184,255,.12);}
 
-  /* ===== Toast ===== */
   .toast{
     position:fixed;left:50%;bottom:calc(var(--safe-bottom) + 80px);transform:translate(-50%,12px);
     background:var(--surface-2);border:1px solid var(--border);color:var(--text);
@@ -333,7 +338,6 @@
     user-select:none;white-space:nowrap;opacity:.85;
   }
 
-  /* ===== Modal ===== */
   .modal-overlay{
     position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);
     display:flex;align-items:flex-start;justify-content:center;
@@ -406,23 +410,23 @@
 /* ============================================================
    常數
    ============================================================ */
-const STORAGE_KEY = 'supplog.v4';
+const STORAGE_KEY = 'supplog.v6';
 const DEFAULT_PLAN_MONTHS = 6;
 const DAYS_PER_MONTH = 30;
 
 /* ============================================================
-   預設補給品
+   預設補給品（含論文建議每日有效含量）
    ============================================================ */
 const DEFAULT_SUPPLEMENTS = [
-  { key: 'omega800', name: 'California Gold Nutrition, Omega 800 特濃縮 Omega-3 魚油丸', color: '#4a9eff', unit: '粒', stock: 30, dosePills: 1, perPillAmount: 800, amountUnit: 'mg', dailyDoses: 1, bottlePills: 90, price: 0, url: 'https://hk.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-1-000-mg-90-fish-gelatin-softgels/85180', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 800, planMonths: 6 },
-  { key: 'naturelo', name: 'NATURELO, 女性每日一片複合維生素，240 粒素食膠囊', color: '#f5c542', unit: '粒', stock: 100, dosePills: 1, perPillAmount: 0, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/naturelo-one-daily-multivitamin-for-women-240-vegetarian-capsules/119572', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 0, planMonths: 6 },
-  { key: 'lutein', name: 'Swanson Vitamins, Lutein, High Potency, 20 mg, 120 Softgels', color: '#ff9f43', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 20, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: '', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 20, planMonths: 6 },
-  { key: 'hyaluronic', name: 'Nutricost, Hyaluronic Acid, 100 mg, 120 Capsules', color: '#22d3ee', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 100, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/nutricost-hyaluronic-acid-100-mg-120-capsules/128923', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 100, planMonths: 6 },
-  { key: 'arginine', name: 'Nutricost, L-精胺酸 + L-瓜氨酸，750 毫克，240 粒膠囊', color: '#a78bfa', unit: '粒', stock: 0, dosePills: 6, perPillAmount: 500, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/nutricost-l-arginine-l-citrulline-240-capsules/124137', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 3000, planMonths: 6 },
-  { key: 'creatine', name: 'Nutricost, 表現提升，一水肌酸，3 克，500 粒膠囊', color: '#52c97a', unit: '粒', stock: 0, dosePills: 4, perPillAmount: 750, amountUnit: 'mg', dailyDoses: 1, bottlePills: 500, price: 0, url: 'https://hk.iherb.com/pr/nutricost-performance-creatine-monohydrate-500-capsules-0-75-g-per-capsule/141672', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 3000, planMonths: 6 },
-  { key: 'nmn', name: "Dr. Murray's, NMN，400 毫克，60 粒全素膠囊", color: '#ff6b6b', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 400, amountUnit: 'mg', dailyDoses: 1, bottlePills: 60, price: 0, url: "https://hk.iherb.com/pr/dr-murray-s-nmn-400-mg-60-vegan-capsules/152392", offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 400, planMonths: 6 },
-  { key: 'collagen', name: "Doctor's Best, Collagen Types 1 and 3 & Vitamin C, 540 Tablets", color: '#ff9ec4', unit: '粒', stock: 0, dosePills: 3, perPillAmount: 1000, amountUnit: 'mg', dailyDoses: 1, bottlePills: 540, price: 0, url: 'https://hk.iherb.com/pr/doctor-s-best-collagen-types-1-and-3-vitamin-c-540-tablets/55352', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 3000, planMonths: 6 },
-  { key: 'ucii', name: 'NOW Foods, UC-II®，關節健康，含未變性的 II 型膠原蛋白，120 顆膠囊', color: '#7dd3fc', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 40, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/now-foods-uc-ii-joint-health-with-undenatured-type-ii-collagen-120-capsules/64318', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 40, planMonths: 6 }
+  { key: 'omega800', name: 'California Gold Nutrition, Omega 800 特濃縮 Omega-3 魚油丸', color: '#4a9eff', unit: '粒', stock: 30, dosePills: 1, perPillAmount: 800, amountUnit: 'mg', dailyDoses: 1, bottlePills: 90, price: 0, url: 'https://hk.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-1-000-mg-90-fish-gelatin-softgels/85180', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 800, planMonths: 6, recommendation: '800 mg EPA/DHA' },
+  { key: 'naturelo', name: 'NATURELO, 女性每日一片複合維生素，240 粒素食膠囊', color: '#f5c542', unit: '粒', stock: 100, dosePills: 1, perPillAmount: 0, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/naturelo-one-daily-multivitamin-for-women-240-vegetarian-capsules/119572', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 0, planMonths: 6, recommendation: '1 粒（按產品綜合配方）' },
+  { key: 'lutein', name: 'Swanson Vitamins, Lutein, High Potency, 20 mg, 120 Softgels', color: '#ff9f43', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 20, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: '', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 20, planMonths: 6, recommendation: '10–20 mg' },
+  { key: 'hyaluronic', name: 'Nutricost, Hyaluronic Acid, 100 mg, 120 Capsules', color: '#22d3ee', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 100, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/nutricost-hyaluronic-acid-100-mg-120-capsules/128923', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 100, planMonths: 6, recommendation: '80–200 mg' },
+  { key: 'arginine', name: 'Nutricost, L-精胺酸 + L-瓜氨酸，750 毫克，240 粒膠囊', color: '#a78bfa', unit: '粒', stock: 0, dosePills: 6, perPillAmount: 500, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/nutricost-l-arginine-l-citrulline-240-capsules/124137', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '精氨酸 2–5 g + 瓜氨酸 1–3 g' },
+  { key: 'creatine', name: 'Nutricost, 表現提升，一水肌酸，3 克，500 粒膠囊', color: '#52c97a', unit: '粒', stock: 0, dosePills: 4, perPillAmount: 750, amountUnit: 'mg', dailyDoses: 1, bottlePills: 500, price: 0, url: 'https://hk.iherb.com/pr/nutricost-performance-creatine-monohydrate-500-capsules-0-75-g-per-capsule/141672', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '2–5 g' },
+  { key: 'nmn', name: "Dr. Murray's, NMN，400 毫克，60 粒全素膠囊", color: '#ff6b6b', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 400, amountUnit: 'mg', dailyDoses: 1, bottlePills: 60, price: 0, url: "https://hk.iherb.com/pr/dr-murray-s-nmn-400-mg-60-vegan-capsules/152392", offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 400, planMonths: 6, recommendation: '250–500 mg' },
+  { key: 'collagen', name: "Doctor's Best, Collagen Types 1 and 3 & Vitamin C, 540 Tablets", color: '#ff9ec4', unit: '粒', stock: 0, dosePills: 3, perPillAmount: 1000, amountUnit: 'mg', dailyDoses: 1, bottlePills: 540, price: 0, url: 'https://hk.iherb.com/pr/doctor-s-best-collagen-types-1-and-3-vitamin-c-540-tablets/55352', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '2.5–10 g' },
+  { key: 'ucii', name: 'NOW Foods, UC-II®，關節健康，含未變性的 II 型膠原蛋白，120 顆膠囊', color: '#7dd3fc', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 40, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/now-foods-uc-ii-joint-health-with-undenatured-type-ii-collagen-120-capsules/64318', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 40, planMonths: 6, recommendation: '40 mg' }
 ];
 
 /* ============================================================
@@ -463,7 +467,7 @@ function brandHTML() {
 }
 
 /* ============================================================
-   URL 自動提取產品名稱 + 每樽粒數
+   URL 自動提取
    ============================================================ */
 const PILL_UNITS = 'capsules|softgels|tablets|fish\\s*gelatin\\s*softgels';
 const PACK_PATTERN = new RegExp(`[\\s-]\\d+[\\s-]+(?:(?:vegetarian|vegan|fish[\\s-]+gelatin)[\\s-]+)?(?:${PILL_UNITS}).*$`, 'i');
@@ -526,9 +530,10 @@ function ensureSettings() {
     if (!Array.isArray(s.offers)) s.offers = [];
     if (!s.selectedOfferId) s.selectedOfferId = 'main';
     if (!s.lastDeducted) s.lastDeducted = null;
-    if (s.doseMode !== 'pill' && s.doseMode !== 'amount') s.doseMode = 'pill';
+    if (s.doseMode !== 'pill' && s.doseMode !== 'amount') s.doseMode = 'amount';
     if (typeof s.targetAmount !== 'number') s.targetAmount = s.dosePills * s.perPillAmount;
     if (typeof s.planMonths !== 'number' || s.planMonths < 1) s.planMonths = 6;
+    if (typeof s.recommendation !== 'string') s.recommendation = '';
   });
 }
 
@@ -554,7 +559,7 @@ function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const p = raw ? JSON.parse(raw) : null;
-    if (p && p.version === 'v4' && Array.isArray(p.supplements) && p.supplements.length) {
+    if (p && p.version === 'v6' && Array.isArray(p.supplements) && p.supplements.length) {
       state.supplements = p.supplements;
       state.homeOrder = p.homeOrder || [];
       state.homeVisible = p.homeVisible || {};
@@ -583,7 +588,7 @@ function loadData() {
 function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      version: 'v4',
+      version: 'v6',
       supplements: state.supplements,
       homeOrder: state.homeOrder,
       homeVisible: state.homeVisible,
@@ -593,11 +598,10 @@ function saveData() {
 }
 
 /* ============================================================
-   計算輔助
+   計算
    ============================================================ */
 function dosesAvailable(s) { return Math.floor(s.stock / Math.max(1, s.dosePills)); }
 function dailyPills(s) { return s.dosePills * (s.dailyDoses || 1); }
-
 function planPills(s, months) {
   const m = months || s.planMonths || DEFAULT_PLAN_MONTHS;
   return dailyPills(s) * m * DAYS_PER_MONTH;
@@ -610,6 +614,13 @@ function planBottles(s, pillsPerBottle, months) {
 function getTargetAmount(s) {
   if (s.doseMode === 'amount' && s.targetAmount > 0) return s.targetAmount;
   return s.dosePills * s.perPillAmount;
+}
+function getPerDosePills(s) {
+  if (s.perPillAmount > 0) {
+    const target = getTargetAmount(s);
+    if (target > 0) return Math.max(1, Math.ceil(target / s.perPillAmount));
+  }
+  return s.dosePills;
 }
 function getAllOffers(s) {
   const main = { id: 'main', name: s.name + '（預設）', url: s.url || '', price: s.price, pillsPerBottle: s.bottlePills, amountPerPill: s.perPillAmount, amountUnit: s.amountUnit, isMain: true };
@@ -635,6 +646,25 @@ function fmtDoseTarget(s) {
     return s.dosePills + ' ' + s.unit + '（' + (s.dosePills * s.perPillAmount) + ' ' + s.amountUnit + '）';
   }
   return s.dosePills + ' ' + s.unit;
+}
+
+/* ============================================================
+   ★ 共用提示：建議每日有效含量 + 當前每劑需要幾多粒
+   ============================================================ */
+function doseHintHTML(s, opts) {
+  opts = opts || {};
+  const parts = [];
+  if (s.recommendation) {
+    parts.push(`<span class="dh-rec">建議每日：<b>${esc(s.recommendation)}</b></span>`);
+  }
+  if (s.perPillAmount > 0) {
+    const pills = getPerDosePills(s);
+    parts.push(`<span class="dh-pill">每劑需 <b>${pills}</b> ${esc(s.unit)}（每粒 ${s.perPillAmount} ${esc(s.amountUnit)}）</span>`);
+  } else if (s.dosePills > 0) {
+    parts.push(`<span class="dh-pill">每劑 <b>${s.dosePills}</b> ${esc(s.unit)}</span>`);
+  }
+  if (!parts.length) return '';
+  return `<div class="dose-hint${opts.compact ? ' compact' : ''}">${parts.join('')}</div>`;
 }
 
 /* ============================================================
@@ -668,7 +698,7 @@ function updateGlobalNav() {
 }
 
 /* ============================================================
-   主頁（棒形圖全滿 = planMonths 個月）
+   主頁（加入建議 + 每劑粒數提示）
    ============================================================ */
 function renderHome() {
   const order = state.homeOrder.filter(k => state.homeVisible[k] !== false);
@@ -678,7 +708,6 @@ function renderHome() {
     const doses = dosesAvailable(s);
     const daysLeft = doses / (s.dailyDoses || 1);
     const targetDays = (s.planMonths || DEFAULT_PLAN_MONTHS) * DAYS_PER_MONTH;
-    // 全滿 = 目標月數；多於目標就全滿；少於目標依次遞減
     const pct = Math.min(100, (daysLeft / targetDays) * 100);
     let lvl = 'green';
     if (daysLeft <= 7) lvl = 'red';
@@ -699,6 +728,7 @@ function renderHome() {
           <span>每粒 <b>${esc(perPill)}</b>${perDose ? ' · 每劑 <span class="dose-tag">' + s.dosePills + ' ' + esc(s.unit) + '（' + perDose + '）</span>' : ''}</span>
           <span>可食 <b>${doses}</b> 次</span>
         </div>
+        ${doseHintHTML(s)}
       </div>`;
   }).join('');
 
@@ -722,7 +752,7 @@ function renderHome() {
 }
 
 /* ============================================================
-   庫存頁
+   庫存頁（加入提示）
    ============================================================ */
 function renderRecordsPage() {
   const rows = state.supplements.map(s => {
@@ -735,6 +765,7 @@ function renderRecordsPage() {
           <div class="supp-info">
             <div class="supp-name">${esc(s.name)}</div>
             <div class="supp-meta">每粒 ${esc(perPill)} · 每劑 ${s.dosePills} ${esc(s.unit)} · 可食 ${doses} 次</div>
+            ${doseHintHTML(s)}
           </div>
           <span class="supp-stock">${s.stock}</span>
         </div>
@@ -759,9 +790,7 @@ function renderRecordsPage() {
         <div class="page-header-left">${brandHTML()}<span class="page-subtitle">庫存管理 · 手動調整</span></div>
       </header>
       <div class="records-content">
-        <p class="setting-section-desc" style="margin-bottom:14px;">
-          系統會按日期自動扣減每日劑量。此頁按鈕供你快速修正。
-        </p>
+        <p class="setting-section-desc" style="margin-bottom:14px;">系統會按日期自動扣減每日劑量。此頁按鈕供你快速修正。</p>
         ${rows || '<div class="empty">目前沒有補給品。</div>'}
       </div>
     </div>`;
@@ -778,10 +807,17 @@ function updateStockRow(key) {
     const perPill = s.perPillAmount > 0 ? s.perPillAmount + ' ' + s.amountUnit : '—';
     metaEl.textContent = `每粒 ${perPill} · 每劑 ${s.dosePills} ${s.unit} · 可食 ${dosesAvailable(s)} 次`;
   }
+  const hint = row.querySelector('.dose-hint');
+  if (hint) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = doseHintHTML(s);
+    const fresh = tmp.firstElementChild;
+    if (fresh) hint.replaceWith(fresh);
+  }
 }
 
 /* ============================================================
-   購買計劃頁
+   購買計劃頁（加入提示）
    ============================================================ */
 function renderPlanPage() {
   const cards = state.supplements.map(s => {
@@ -801,6 +837,7 @@ function renderPlanPage() {
         <div class="plan-head"><span class="supp-dot" style="background:${s.color}"></span><span class="plan-name">${esc(s.name)}</span></div>
         <div class="plan-meta">現有 <b>${s.stock}</b> ${esc(s.unit)} · 每日 ${dailyPills(s)} ${esc(s.unit)}</div>
         <div class="plan-meta">${s.planMonths} 個月需 <b>${needed}</b> ${esc(s.unit)}（每樽 ${s.bottlePills} ${esc(s.unit)}）</div>
+        ${doseHintHTML(s)}
         <div class="plan-result">${result}</div>
         <button class="done-btn" data-act="open-price" data-key="${s.key}" style="width:100%;margin-top:12px;padding:11px;">格價及購買 →</button>
       </div>`;
@@ -816,22 +853,28 @@ function renderPlanPage() {
 }
 
 /* ============================================================
-   格價頁（新增「需要庫存劑量幾個月」）
+   格價頁（頂部 sticky + 每張 offer card 都加入提示）
    ============================================================ */
 function renderPricePage() {
   const s = getSupp(state.activeSupplementKey);
   if (!s) { state.page = 'plan'; render(); return; }
-  const targetAmount = getTargetAmount(s);
   const offers = getAllOffers(s);
   const selectedId = s.selectedOfferId || 'main';
   const cards = offers.map(o => {
     const info = offerDoseInfo(o, s);
     const selected = o.id === selectedId;
+    let pillsHint = '';
+    if (o.amountPerPill > 0) {
+      const target = getTargetAmount(s);
+      const pills = target > 0 ? Math.max(1, Math.ceil(target / o.amountPerPill)) : s.dosePills;
+      pillsHint = `<div class="offer-pills-hint">按此供應商：每劑需 <b>${pills}</b> ${esc(s.unit)}（每粒 ${o.amountPerPill} ${esc(o.amountUnit || s.amountUnit)}）</div>`;
+    }
     return `
       <div class="offer-card ${selected ? 'selected' : ''}" data-offer-id="${o.id}">
         <div class="offer-head"><span class="offer-radio"></span><span class="offer-name">${esc(o.name)}</span></div>
         <div class="offer-detail">${o.pillsPerBottle} ${esc(s.unit)}/樽 · ${o.amountPerPill} ${esc(o.amountUnit || s.amountUnit)}/粒 · $${Number(o.price).toFixed(2)}/樽</div>
         <div class="offer-cost">每劑需 <b>${info.pillsNeeded}</b> ${esc(s.unit)} · 每劑成本 <b>$${info.costPerDose.toFixed(2)}</b></div>
+        ${pillsHint}
         ${o.url ? `<a class="offer-url" href="${esc(o.url)}" target="_blank" rel="noopener">前往網站 →</a>` : ''}
       </div>`;
   }).join('');
@@ -851,6 +894,7 @@ function renderPricePage() {
       <div class="price-sticky">
         <div class="price-sticky-title">${esc(s.name)}</div>
         <div class="price-sticky-info">每劑目標：<b>${fmtDoseTarget(s)}</b></div>
+        ${doseHintHTML(s)}
       </div>
       <div class="price-content">
         <p class="setting-section-desc" style="margin-bottom:12px;">選擇一個供應商（點擊卡片選取）：</p>
@@ -926,7 +970,7 @@ function bindPlanMonthsInput(s) {
 }
 
 /* ============================================================
-   收貨頁（四格修改 + 修改按鈕）
+   收貨頁（加入提示）
    ============================================================ */
 function renderReceivePage() {
   const pending = state.purchases.filter(p => p.status === 'pending');
@@ -960,7 +1004,8 @@ function renderReceivePage() {
       <div class="receive-card">
         <div class="receive-head"><span class="supp-dot" style="background:${s.color}"></span><span class="receive-name">${esc(s.name)}</span></div>
         <div class="receive-meta">到貨 ${totalPills} ${esc(s.unit)}（${totalBottles} 樽）· 預計最早 ${esc(earliest || '—')}</div>
-        <div class="receive-bar-wrap">
+        ${doseHintHTML(s)}
+        <div class="receive-bar-wrap" style="margin-top:10px;">
           <div class="receive-bar">
             <div class="receive-bar-stock" style="width:${stockPct}%;background:${s.color}"></div>
             <div class="receive-bar-incoming" style="width:${incomingPct}%;background:${s.color}cc"></div>
@@ -990,7 +1035,7 @@ function renderReceivePage() {
 }
 
 /* ============================================================
-   設定頁
+   設定頁（1.1 / 1.2 / 1.3 三處都加入提示）
    ============================================================ */
 function renderSettingsPage() {
   if (state.isEditingItems) buildEditItemsView();
@@ -998,20 +1043,7 @@ function renderSettingsPage() {
 }
 
 function buildSettingsView() {
-  const dragRows = state.homeOrder.map(key => {
-    const s = getSupp(key);
-    if (!s) return '';
-    const vis = state.homeVisible[key] !== false;
-    return `
-      <div class="drag-item" draggable="true" data-key="${key}">
-        <span class="drag-handle">≡</span>
-        <span class="drag-dot" style="background:${s.color}"></span>
-        <span class="drag-name">${esc(s.name)}</span>
-        <button class="toggle ${vis ? 'on' : ''}" data-act="toggle-visible" data-key="${key}"></button>
-      </div>`;
-  }).join('');
-
-  // 1.3 每劑劑量：二選一（幾多粒 / 幾多有效含量）
+  // 1.1 每劑劑量（二選一，預設有效含量）— 每行都加 doseHintHTML
   const doseRows = state.supplements.map(s => {
     const isAmount = s.doseMode === 'amount';
     const modeLabel = isAmount ? '有效含量' : '粒數';
@@ -1020,18 +1052,41 @@ function buildSettingsView() {
     return `
       <div class="goal-input-row">
         <span class="drag-dot" style="background:${s.color}"></span>
-        <span class="gir-name">${esc(s.name)}</span>
+        <div class="gir-name">
+          ${esc(s.name)}
+          ${doseHintHTML(s)}
+        </div>
         <button class="dose-mode-mini ${isAmount ? 'amount' : ''}" data-act="toggle-dose-mode" data-key="${s.key}" title="切換輸入模式">${modeLabel}</button>
         <input class="gir-input" type="number" data-dose-input="${s.key}" data-mode="${s.doseMode}" value="${value}" step="${isAmount ? '0.01' : '1'}" min="0">
         <span class="gir-unit">${unitLabel}/劑</span>
       </div>`;
   }).join('');
 
-  // 1.4 庫存月數：每項可改 + 統一修改
+  // 1.2 首頁棒形圖順序（含顯示/隱藏）— 每行都加 doseHintHTML
+  const dragRows = state.homeOrder.map(key => {
+    const s = getSupp(key);
+    if (!s) return '';
+    const vis = state.homeVisible[key] !== false;
+    return `
+      <div class="drag-item" draggable="true" data-key="${key}">
+        <span class="drag-handle">≡</span>
+        <span class="drag-dot" style="background:${s.color}"></span>
+        <div class="drag-name">
+          ${esc(s.name)}
+          ${doseHintHTML(s, {compact:true})}
+        </div>
+        <button class="toggle ${vis ? 'on' : ''}" data-act="toggle-visible" data-key="${key}"></button>
+      </div>`;
+  }).join('');
+
+  // 1.3 庫存月數 — 每行都加 doseHintHTML
   const monthRows = state.supplements.map(s => `
     <div class="goal-input-row">
       <span class="drag-dot" style="background:${s.color}"></span>
-      <span class="gir-name">${esc(s.name)}</span>
+      <div class="gir-name">
+        ${esc(s.name)}
+        ${doseHintHTML(s)}
+      </div>
       <input class="gir-input" type="number" data-plan-months-setting="${s.key}" value="${s.planMonths}" min="1" max="24" step="1">
       <span class="gir-unit">個月</span>
     </div>`).join('');
@@ -1040,23 +1095,23 @@ function buildSettingsView() {
     <div class="page">
       <header class="page-header"><div class="page-header-left">${brandHTML()}<span class="page-subtitle">設定</span></div></header>
       <div class="page-content">
-        <div class="setting-section-title"><span>1.1 首頁棒形圖順序</span><button class="back-btn" data-act="edit-items">編輯補給品</button></div>
-        <p class="setting-section-desc">長按或拖動 ≡ 手把可自由排列首頁順序。</p>
-        <div class="drag-list" id="dragList">${dragRows}</div>
-
-        <div class="setting-section-title"><span>1.2 顯示或隱藏</span></div>
-        <p class="setting-section-desc">用右側開關可單獨控制每一項是否顯示於首頁。</p>
-
-        <div class="setting-section-title"><span>1.3 每劑劑量（二選一）</span></div>
+        <div class="setting-section-title"><span>1.1 每劑劑量（二選一）</span></div>
         <p class="setting-section-desc">
-          點左側「粒數 / 有效含量」按鈕切換輸入模式：
+          預設以「有效含量」輸入。點左側「粒數 / 有效含量」按鈕切換：
+          <br>· 有效含量：輸入每劑需要幾多有效含量，系統自動算粒數
           <br>· 粒數：直接輸入每劑食幾多粒
-          <br>· 有效含量：輸入每劑需要幾多有效含量，系統自動計算粒數（每粒含量需在編輯補給品中設定）
         </p>
         ${doseRows}
 
         <div class="setting-section-title">
-          <span>1.4 庫存月數</span>
+          <span>1.2 首頁棒形圖順序</span>
+          <button class="back-btn" data-act="edit-items">編輯補給品</button>
+        </div>
+        <p class="setting-section-desc">長按或拖動 ≡ 手把可自由排列首頁順序。用右側開關可單獨控制每一項是否顯示於首頁。</p>
+        <div class="drag-list" id="dragList">${dragRows}</div>
+
+        <div class="setting-section-title">
+          <span>1.3 庫存月數</span>
           <button class="back-btn" data-act="unified-plan-months">統一修改</button>
         </div>
         <p class="setting-section-desc">設定每項補給品要維持幾個月的庫存。此值會影響購買計劃與首頁棒形圖的「全滿」標準。</p>
@@ -1320,7 +1375,7 @@ document.addEventListener('click', e => {
       dosePills: 1, perPillAmount: 0, amountUnit: 'mg',
       dailyDoses: 1, bottlePills: 100, price: 0, url: '',
       offers: [], selectedOfferId: 'main', lastDeducted: toDateStr(todayDate()),
-      doseMode: 'pill', targetAmount: 0, planMonths: 6
+      doseMode: 'amount', targetAmount: 0, planMonths: 6, recommendation: ''
     });
     state.homeOrder.push(newKey);
     state.homeVisible[newKey] = true;
@@ -1365,7 +1420,6 @@ document.addEventListener('change', e => {
     return;
   }
 
-  // 1.3 每劑劑量（依 mode 儲存）
   const doseInp = e.target.closest('[data-dose-input]');
   if (doseInp) {
     const s = getSupp(doseInp.dataset.doseInput);
@@ -1388,7 +1442,6 @@ document.addEventListener('change', e => {
     return;
   }
 
-  // 1.4 庫存月數（單項）
   const monthsInp = e.target.closest('[data-plan-months-setting]');
   if (monthsInp) {
     const s = getSupp(monthsInp.dataset.planMonthsSetting);
@@ -1405,7 +1458,7 @@ document.addEventListener('change', e => {
 });
 
 /* ============================================================
-   Modal：格價頁右上角「每劑目標」（二選一）
+   Modal：格價頁右上角「每劑目標」
    ============================================================ */
 function openPriceSettingsModal(s) {
   const overlay = document.createElement('div');
@@ -1417,6 +1470,7 @@ function openPriceSettingsModal(s) {
         <span class="modal-title">每劑目標 · ${esc(s.name)}</span>
         <button class="modal-close" data-close>✕</button>
       </div>
+      <div style="margin-bottom:12px;">${doseHintHTML(s)}</div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
         <div class="radio-option ${currentMode === 'pill' ? 'active' : ''}" data-option="pill">
           <span class="radio-dot"></span>
@@ -1513,6 +1567,7 @@ function openSupplementDetailModal(s) {
         <span class="modal-title">${esc(s.name)}</span>
         <button class="modal-close" data-close>✕</button>
       </div>
+      <div style="margin-bottom:12px;">${doseHintHTML(s)}</div>
       <div class="modal-field">
         <label>每樽粒數</label>
         <input type="number" id="dPills" min="1" value="${s.bottlePills}">
@@ -1528,6 +1583,10 @@ function openSupplementDetailModal(s) {
           <option value="g" ${s.amountUnit === 'g' ? 'selected' : ''}>g</option>
         </select>
       </div>
+      <div class="modal-field">
+        <label>建議每日有效含量（論文參考，可自行修改）</label>
+        <input type="text" id="dRecommendation" value="${esc(s.recommendation || '')}" placeholder="例如 800 mg EPA/DHA">
+      </div>
       <button class="done-btn" id="dSave" style="width:100%;padding:12px;margin-top:10px;">儲存</button>
     </div>`;
   document.body.appendChild(overlay);
@@ -1536,10 +1595,18 @@ function openSupplementDetailModal(s) {
     const pills = Math.max(1, parseInt(document.getElementById('dPills').value, 10) || s.bottlePills);
     const perPill = Math.max(0, parseFloat(document.getElementById('dPerPill').value) || 0);
     const unit = document.getElementById('dUnit').value;
+    const rec = document.getElementById('dRecommendation').value.trim();
     s.bottlePills = pills;
     s.perPillAmount = perPill;
     s.amountUnit = unit;
-    if (s.doseMode === 'pill') s.targetAmount = s.dosePills * perPill;
+    s.recommendation = rec;
+    if (s.doseMode === 'pill') {
+      s.targetAmount = s.dosePills * perPill;
+    } else {
+      if (perPill > 0 && s.targetAmount > 0) {
+        s.dosePills = Math.max(1, Math.ceil(s.targetAmount / perPill));
+      }
+    }
     saveData();
     overlay.remove();
     buildEditItemsView();
@@ -1596,6 +1663,7 @@ function showAddOfferForm(s) {
   form.className = 'add-offer-form';
   form.innerHTML = `
     <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">新增同類補給品（用於格價）</div>
+    ${doseHintHTML(s)}
     <input id="newOfferUrl" placeholder="貼上網站連結（會自動提取名稱及每樽粒數）">
     <div class="url-hint" id="urlHint"></div>
     <input id="newOfferName" placeholder="產品 / 品牌名稱">
@@ -1672,7 +1740,7 @@ loadData();
 render();
 (function showVersion() {
   const el = document.getElementById('appVersion');
-  if (el) el.textContent = 'v4.0';
+  if (el) el.textContent = 'v6.0';
 })();
 </script>
 </body>
