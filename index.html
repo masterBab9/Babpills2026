@@ -23,7 +23,6 @@
   button{font-family:inherit;}
   #app{height:100%;}
 
-  /* ===== 品牌：銀灰白 ===== */
   .brand-h1{margin:0;font-size:inherit;font-weight:inherit;line-height:1.2;flex:0 0 auto;}
   .brand-wrap{position:relative;display:inline-block;}
   .brand-gold{
@@ -82,7 +81,6 @@
   }
   .edit-btn:hover{border-color:var(--accent);color:var(--accent);}
 
-  /* ===== 共用的「建議/每劑粒數」提示 ===== */
   .dose-hint{
     display:flex;flex-wrap:wrap;gap:2px 10px;
     font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5;
@@ -409,13 +407,20 @@
 <script>
 /* ============================================================
    常數
+   ------------------------------------------------------------
+   ★★ 重要：STORAGE_KEY 一經定下，永久不要改 ★★
+   若未來需要升級資料格式，改內部 version 欄位即可，
+   絕對不要再改這個 key 字串，否則用戶資料會「消失」。
    ============================================================ */
 const STORAGE_KEY = 'supplog.v6';
+const STORAGE_VERSION = 'v7';   // 內部格式版本（可升，但不影響 key）
+const LEGACY_KEYS = ['supplog.v5', 'supplog.v4', 'supplog.v3', 'supplog.v2', 'supplog.v1'];
+
 const DEFAULT_PLAN_MONTHS = 6;
 const DAYS_PER_MONTH = 30;
 
 /* ============================================================
-   預設補給品（含論文建議每日有效含量）
+   預設補給品（只在「全新安裝」時使用，不會覆蓋用戶資料）
    ============================================================ */
 const DEFAULT_SUPPLEMENTS = [
   { key: 'omega800', name: 'California Gold Nutrition, Omega 800 特濃縮 Omega-3 魚油丸', color: '#4a9eff', unit: '粒', stock: 30, dosePills: 1, perPillAmount: 800, amountUnit: 'mg', dailyDoses: 1, bottlePills: 90, price: 0, url: 'https://hk.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-1-000-mg-90-fish-gelatin-softgels/85180', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 800, planMonths: 6, recommendation: '800 mg EPA/DHA' },
@@ -555,40 +560,84 @@ function processDailyDeduction() {
   if (changed) saveData();
 }
 
+/* ------------------------------------------------------------
+   ★ 關鍵：loadData 先找新 key，再找舊 key；絕不用預設值覆蓋
+   ------------------------------------------------------------ */
+function tryParse(raw) {
+  try { return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+}
+function isValidPayload(p) {
+  return p && Array.isArray(p.supplements);
+}
+
 function loadData() {
+  let p = null;
+  let fromKey = null;
+
+  // 1) 先讀當前 key
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const p = raw ? JSON.parse(raw) : null;
-    if (p && p.version === 'v6' && Array.isArray(p.supplements) && p.supplements.length) {
-      state.supplements = p.supplements;
-      state.homeOrder = p.homeOrder || [];
-      state.homeVisible = p.homeVisible || {};
-      state.purchases = p.purchases || [];
-    } else {
-      state.supplements = JSON.parse(JSON.stringify(DEFAULT_SUPPLEMENTS));
-      state.homeOrder = state.supplements.map(s => s.key);
-      state.homeVisible = {};
-      state.supplements.forEach(s => state.homeVisible[s.key] = true);
-      state.purchases = [];
+    const parsed = tryParse(raw);
+    if (isValidPayload(parsed)) {
+      p = parsed;
+      fromKey = STORAGE_KEY;
     }
-    ensureSettings();
-    processDailyDeduction();
-    saveData();
-  } catch (e) {
-    console.error(e);
+  } catch (_) {}
+
+  // 2) 沒有就依序找舊 key（這一步是「救援舊資料」）
+  if (!p) {
+    for (const k of LEGACY_KEYS) {
+      try {
+        const raw = localStorage.getItem(k);
+        const parsed = tryParse(raw);
+        if (isValidPayload(parsed)) {
+          p = parsed;
+          fromKey = k;
+          break;
+        }
+      } catch (_) {}
+    }
+  }
+
+  if (p) {
+    // ★ 完整保留用戶已存的資料（包括 supplements、homeOrder、homeVisible、purchases）
+    state.supplements = p.supplements;
+    state.homeOrder = p.homeOrder || [];
+    state.homeVisible = p.homeVisible || {};
+    state.purchases = p.purchases || [];
+
+    // 只「補」缺失欄位，不覆蓋任何已存值
+    state.supplements.forEach(s => {
+      const def = DEFAULT_SUPPLEMENTS.find(d => d.key === s.key);
+      if (typeof s.recommendation !== 'string' || s.recommendation === '') {
+        if (def && def.recommendation) s.recommendation = def.recommendation;
+        else if (typeof s.recommendation !== 'string') s.recommendation = '';
+      }
+    });
+
+    // 若成功從舊 key 搬過來，刪掉舊 key（避免下次又讀到舊資料）
+    if (fromKey && fromKey !== STORAGE_KEY) {
+      try { localStorage.removeItem(fromKey); } catch (_) {}
+      toast('已從舊版本升級，資料已保留');
+    }
+  } else {
+    // 真正的全新安裝（localStorage 完全沒有資料）
     state.supplements = JSON.parse(JSON.stringify(DEFAULT_SUPPLEMENTS));
     state.homeOrder = state.supplements.map(s => s.key);
     state.homeVisible = {};
     state.supplements.forEach(s => state.homeVisible[s.key] = true);
     state.purchases = [];
-    ensureSettings();
   }
+
+  ensureSettings();
+  processDailyDeduction();
+  saveData();
 }
 
 function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      version: 'v6',
+      version: STORAGE_VERSION,
       supplements: state.supplements,
       homeOrder: state.homeOrder,
       homeVisible: state.homeVisible,
@@ -649,7 +698,7 @@ function fmtDoseTarget(s) {
 }
 
 /* ============================================================
-   ★ 共用提示：建議每日有效含量 + 當前每劑需要幾多粒
+   ★ 共用提示
    ============================================================ */
 function doseHintHTML(s, opts) {
   opts = opts || {};
@@ -698,7 +747,7 @@ function updateGlobalNav() {
 }
 
 /* ============================================================
-   主頁（加入建議 + 每劑粒數提示）
+   主頁
    ============================================================ */
 function renderHome() {
   const order = state.homeOrder.filter(k => state.homeVisible[k] !== false);
@@ -752,7 +801,7 @@ function renderHome() {
 }
 
 /* ============================================================
-   庫存頁（加入提示）
+   庫存頁
    ============================================================ */
 function renderRecordsPage() {
   const rows = state.supplements.map(s => {
@@ -817,7 +866,7 @@ function updateStockRow(key) {
 }
 
 /* ============================================================
-   購買計劃頁（加入提示）
+   購買計劃頁
    ============================================================ */
 function renderPlanPage() {
   const cards = state.supplements.map(s => {
@@ -853,7 +902,7 @@ function renderPlanPage() {
 }
 
 /* ============================================================
-   格價頁（頂部 sticky + 每張 offer card 都加入提示）
+   格價頁
    ============================================================ */
 function renderPricePage() {
   const s = getSupp(state.activeSupplementKey);
@@ -970,7 +1019,7 @@ function bindPlanMonthsInput(s) {
 }
 
 /* ============================================================
-   收貨頁（加入提示）
+   收貨頁
    ============================================================ */
 function renderReceivePage() {
   const pending = state.purchases.filter(p => p.status === 'pending');
@@ -1043,7 +1092,6 @@ function renderSettingsPage() {
 }
 
 function buildSettingsView() {
-  // 1.1 每劑劑量（二選一，預設有效含量）— 每行都加 doseHintHTML
   const doseRows = state.supplements.map(s => {
     const isAmount = s.doseMode === 'amount';
     const modeLabel = isAmount ? '有效含量' : '粒數';
@@ -1062,7 +1110,6 @@ function buildSettingsView() {
       </div>`;
   }).join('');
 
-  // 1.2 首頁棒形圖順序（含顯示/隱藏）— 每行都加 doseHintHTML
   const dragRows = state.homeOrder.map(key => {
     const s = getSupp(key);
     if (!s) return '';
@@ -1079,7 +1126,6 @@ function buildSettingsView() {
       </div>`;
   }).join('');
 
-  // 1.3 庫存月數 — 每行都加 doseHintHTML
   const monthRows = state.supplements.map(s => `
     <div class="goal-input-row">
       <span class="drag-dot" style="background:${s.color}"></span>
@@ -1458,7 +1504,7 @@ document.addEventListener('change', e => {
 });
 
 /* ============================================================
-   Modal：格價頁右上角「每劑目標」
+   Modal：格價頁「每劑目標」
    ============================================================ */
 function openPriceSettingsModal(s) {
   const overlay = document.createElement('div');
@@ -1740,7 +1786,7 @@ loadData();
 render();
 (function showVersion() {
   const el = document.getElementById('appVersion');
-  if (el) el.textContent = 'v6.0';
+  if (el) el.textContent = 'v7.0';
 })();
 </script>
 </body>
