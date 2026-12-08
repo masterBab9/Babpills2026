@@ -88,6 +88,8 @@
   .dose-hint.compact{font-size:10px;margin-top:2px;}
   .dose-hint .dh-rec{color:#5cb8ff;}
   .dose-hint .dh-rec b{color:#8fd3ff;font-weight:700;}
+  .dose-hint .dh-rec-pill{color:#ffd700;}
+  .dose-hint .dh-rec-pill b{color:#ffe680;font-weight:800;}
   .dose-hint .dh-pill{color:var(--accent);}
   .dose-hint .dh-pill b{color:var(--accent);font-weight:800;}
 
@@ -406,32 +408,28 @@
 
 <script>
 /* ============================================================
-   常數
-   ------------------------------------------------------------
-   ★★ 重要：STORAGE_KEY 一經定下，永久不要改 ★★
-   若未來需要升級資料格式，改內部 version 欄位即可，
-   絕對不要再改這個 key 字串，否則用戶資料會「消失」。
+   常數（STORAGE_KEY 永久固定，不會再改）
    ============================================================ */
 const STORAGE_KEY = 'supplog.v6';
-const STORAGE_VERSION = 'v7';   // 內部格式版本（可升，但不影響 key）
+const STORAGE_VERSION = 'v8';
 const LEGACY_KEYS = ['supplog.v5', 'supplog.v4', 'supplog.v3', 'supplog.v2', 'supplog.v1'];
 
 const DEFAULT_PLAN_MONTHS = 6;
 const DAYS_PER_MONTH = 30;
 
 /* ============================================================
-   預設補給品（只在「全新安裝」時使用，不會覆蓋用戶資料）
+   預設補給品（新增 recommendAmount）
    ============================================================ */
 const DEFAULT_SUPPLEMENTS = [
-  { key: 'omega800', name: 'California Gold Nutrition, Omega 800 特濃縮 Omega-3 魚油丸', color: '#4a9eff', unit: '粒', stock: 30, dosePills: 1, perPillAmount: 800, amountUnit: 'mg', dailyDoses: 1, bottlePills: 90, price: 0, url: 'https://hk.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-1-000-mg-90-fish-gelatin-softgels/85180', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 800, planMonths: 6, recommendation: '800 mg EPA/DHA' },
-  { key: 'naturelo', name: 'NATURELO, 女性每日一片複合維生素，240 粒素食膠囊', color: '#f5c542', unit: '粒', stock: 100, dosePills: 1, perPillAmount: 0, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/naturelo-one-daily-multivitamin-for-women-240-vegetarian-capsules/119572', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 0, planMonths: 6, recommendation: '1 粒（按產品綜合配方）' },
-  { key: 'lutein', name: 'Swanson Vitamins, Lutein, High Potency, 20 mg, 120 Softgels', color: '#ff9f43', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 20, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: '', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 20, planMonths: 6, recommendation: '10–20 mg' },
-  { key: 'hyaluronic', name: 'Nutricost, Hyaluronic Acid, 100 mg, 120 Capsules', color: '#22d3ee', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 100, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/nutricost-hyaluronic-acid-100-mg-120-capsules/128923', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 100, planMonths: 6, recommendation: '80–200 mg' },
-  { key: 'arginine', name: 'Nutricost, L-精胺酸 + L-瓜氨酸，750 毫克，240 粒膠囊', color: '#a78bfa', unit: '粒', stock: 0, dosePills: 6, perPillAmount: 500, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/nutricost-l-arginine-l-citrulline-240-capsules/124137', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '精氨酸 2–5 g + 瓜氨酸 1–3 g' },
-  { key: 'creatine', name: 'Nutricost, 表現提升，一水肌酸，3 克，500 粒膠囊', color: '#52c97a', unit: '粒', stock: 0, dosePills: 4, perPillAmount: 750, amountUnit: 'mg', dailyDoses: 1, bottlePills: 500, price: 0, url: 'https://hk.iherb.com/pr/nutricost-performance-creatine-monohydrate-500-capsules-0-75-g-per-capsule/141672', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '2–5 g' },
-  { key: 'nmn', name: "Dr. Murray's, NMN，400 毫克，60 粒全素膠囊", color: '#ff6b6b', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 400, amountUnit: 'mg', dailyDoses: 1, bottlePills: 60, price: 0, url: "https://hk.iherb.com/pr/dr-murray-s-nmn-400-mg-60-vegan-capsules/152392", offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 400, planMonths: 6, recommendation: '250–500 mg' },
-  { key: 'collagen', name: "Doctor's Best, Collagen Types 1 and 3 & Vitamin C, 540 Tablets", color: '#ff9ec4', unit: '粒', stock: 0, dosePills: 3, perPillAmount: 1000, amountUnit: 'mg', dailyDoses: 1, bottlePills: 540, price: 0, url: 'https://hk.iherb.com/pr/doctor-s-best-collagen-types-1-and-3-vitamin-c-540-tablets/55352', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '2.5–10 g' },
-  { key: 'ucii', name: 'NOW Foods, UC-II®，關節健康，含未變性的 II 型膠原蛋白，120 顆膠囊', color: '#7dd3fc', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 40, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/now-foods-uc-ii-joint-health-with-undenatured-type-ii-collagen-120-capsules/64318', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 40, planMonths: 6, recommendation: '40 mg' }
+  { key: 'omega800', name: 'California Gold Nutrition, Omega 800 特濃縮 Omega-3 魚油丸', color: '#4a9eff', unit: '粒', stock: 30, dosePills: 1, perPillAmount: 800, amountUnit: 'mg', dailyDoses: 1, bottlePills: 90, price: 0, url: 'https://hk.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-1-000-mg-90-fish-gelatin-softgels/85180', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 800, planMonths: 6, recommendation: '800 mg EPA/DHA', recommendAmount: 800 },
+  { key: 'naturelo', name: 'NATURELO, 女性每日一片複合維生素，240 粒素食膠囊', color: '#f5c542', unit: '粒', stock: 100, dosePills: 1, perPillAmount: 0, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/naturelo-one-daily-multivitamin-for-women-240-vegetarian-capsules/119572', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 0, planMonths: 6, recommendation: '1 粒（按產品綜合配方）', recommendAmount: 0 },
+  { key: 'lutein', name: 'Swanson Vitamins, Lutein, High Potency, 20 mg, 120 Softgels', color: '#ff9f43', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 20, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: '', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'pill', targetAmount: 20, planMonths: 6, recommendation: '10–20 mg', recommendAmount: 20 },
+  { key: 'hyaluronic', name: 'Nutricost, Hyaluronic Acid, 100 mg, 120 Capsules', color: '#22d3ee', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 100, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/nutricost-hyaluronic-acid-100-mg-120-capsules/128923', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 100, planMonths: 6, recommendation: '80–200 mg', recommendAmount: 100 },
+  { key: 'arginine', name: 'Nutricost, L-精胺酸 + L-瓜氨酸，750 毫克，240 粒膠囊', color: '#a78bfa', unit: '粒', stock: 0, dosePills: 6, perPillAmount: 500, amountUnit: 'mg', dailyDoses: 1, bottlePills: 240, price: 0, url: 'https://hk.iherb.com/pr/nutricost-l-arginine-l-citrulline-240-capsules/124137', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '精氨酸 2–5 g + 瓜氨酸 1–3 g', recommendAmount: 3000 },
+  { key: 'creatine', name: 'Nutricost, 表現提升，一水肌酸，3 克，500 粒膠囊', color: '#52c97a', unit: '粒', stock: 0, dosePills: 4, perPillAmount: 750, amountUnit: 'mg', dailyDoses: 1, bottlePills: 500, price: 0, url: 'https://hk.iherb.com/pr/nutricost-performance-creatine-monohydrate-500-capsules-0-75-g-per-capsule/141672', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '2–5 g', recommendAmount: 3000 },
+  { key: 'nmn', name: "Dr. Murray's, NMN，400 毫克，60 粒全素膠囊", color: '#ff6b6b', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 400, amountUnit: 'mg', dailyDoses: 1, bottlePills: 60, price: 0, url: "https://hk.iherb.com/pr/dr-murray-s-nmn-400-mg-60-vegan-capsules/152392", offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 400, planMonths: 6, recommendation: '250–500 mg', recommendAmount: 400 },
+  { key: 'collagen', name: "Doctor's Best, Collagen Types 1 and 3 & Vitamin C, 540 Tablets", color: '#ff9ec4', unit: '粒', stock: 0, dosePills: 3, perPillAmount: 1000, amountUnit: 'mg', dailyDoses: 1, bottlePills: 540, price: 0, url: 'https://hk.iherb.com/pr/doctor-s-best-collagen-types-1-and-3-vitamin-c-540-tablets/55352', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 3000, planMonths: 6, recommendation: '2.5–10 g', recommendAmount: 3000 },
+  { key: 'ucii', name: 'NOW Foods, UC-II®，關節健康，含未變性的 II 型膠原蛋白，120 顆膠囊', color: '#7dd3fc', unit: '粒', stock: 0, dosePills: 1, perPillAmount: 40, amountUnit: 'mg', dailyDoses: 1, bottlePills: 120, price: 0, url: 'https://hk.iherb.com/pr/now-foods-uc-ii-joint-health-with-undenatured-type-ii-collagen-120-capsules/64318', offers: [], selectedOfferId: 'main', lastDeducted: null, doseMode: 'amount', targetAmount: 40, planMonths: 6, recommendation: '40 mg', recommendAmount: 40 }
 ];
 
 /* ============================================================
@@ -512,7 +510,7 @@ const state = {
 function getSupp(key) { return state.supplements.find(s => s.key === key); }
 
 /* ============================================================
-   Load / Save
+   Load / Save（保留舊資料）
    ============================================================ */
 function ensureSettings() {
   const validKeys = new Set(state.supplements.map(s => s.key));
@@ -539,6 +537,7 @@ function ensureSettings() {
     if (typeof s.targetAmount !== 'number') s.targetAmount = s.dosePills * s.perPillAmount;
     if (typeof s.planMonths !== 'number' || s.planMonths < 1) s.planMonths = 6;
     if (typeof s.recommendation !== 'string') s.recommendation = '';
+    if (typeof s.recommendAmount !== 'number') s.recommendAmount = 0;
   });
 }
 
@@ -560,75 +559,52 @@ function processDailyDeduction() {
   if (changed) saveData();
 }
 
-/* ------------------------------------------------------------
-   ★ 關鍵：loadData 先找新 key，再找舊 key；絕不用預設值覆蓋
-   ------------------------------------------------------------ */
-function tryParse(raw) {
-  try { return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
-}
-function isValidPayload(p) {
-  return p && Array.isArray(p.supplements);
-}
+function tryParse(raw) { try { return raw ? JSON.parse(raw) : null; } catch (_) { return null; } }
+function isValidPayload(p) { return p && Array.isArray(p.supplements); }
 
 function loadData() {
-  let p = null;
-  let fromKey = null;
-
-  // 1) 先讀當前 key
+  let p = null, fromKey = null;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = tryParse(raw);
-    if (isValidPayload(parsed)) {
-      p = parsed;
-      fromKey = STORAGE_KEY;
-    }
+    if (isValidPayload(parsed)) { p = parsed; fromKey = STORAGE_KEY; }
   } catch (_) {}
-
-  // 2) 沒有就依序找舊 key（這一步是「救援舊資料」）
   if (!p) {
     for (const k of LEGACY_KEYS) {
       try {
         const raw = localStorage.getItem(k);
         const parsed = tryParse(raw);
-        if (isValidPayload(parsed)) {
-          p = parsed;
-          fromKey = k;
-          break;
-        }
+        if (isValidPayload(parsed)) { p = parsed; fromKey = k; break; }
       } catch (_) {}
     }
   }
-
   if (p) {
-    // ★ 完整保留用戶已存的資料（包括 supplements、homeOrder、homeVisible、purchases）
     state.supplements = p.supplements;
     state.homeOrder = p.homeOrder || [];
     state.homeVisible = p.homeVisible || {};
     state.purchases = p.purchases || [];
-
-    // 只「補」缺失欄位，不覆蓋任何已存值
+    // 只補缺失欄位，不覆蓋
     state.supplements.forEach(s => {
       const def = DEFAULT_SUPPLEMENTS.find(d => d.key === s.key);
       if (typeof s.recommendation !== 'string' || s.recommendation === '') {
         if (def && def.recommendation) s.recommendation = def.recommendation;
         else if (typeof s.recommendation !== 'string') s.recommendation = '';
       }
+      if (typeof s.recommendAmount !== 'number' || s.recommendAmount === 0) {
+        if (def && typeof def.recommendAmount === 'number') s.recommendAmount = def.recommendAmount;
+      }
     });
-
-    // 若成功從舊 key 搬過來，刪掉舊 key（避免下次又讀到舊資料）
     if (fromKey && fromKey !== STORAGE_KEY) {
       try { localStorage.removeItem(fromKey); } catch (_) {}
       toast('已從舊版本升級，資料已保留');
     }
   } else {
-    // 真正的全新安裝（localStorage 完全沒有資料）
     state.supplements = JSON.parse(JSON.stringify(DEFAULT_SUPPLEMENTS));
     state.homeOrder = state.supplements.map(s => s.key);
     state.homeVisible = {};
     state.supplements.forEach(s => state.homeVisible[s.key] = true);
     state.purchases = [];
   }
-
   ensureSettings();
   processDailyDeduction();
   saveData();
@@ -698,20 +674,35 @@ function fmtDoseTarget(s) {
 }
 
 /* ============================================================
-   ★ 共用提示
+   ★ 三項顯示：建議含量 / 建議劑量粒數 / 目標劑量粒數
    ============================================================ */
 function doseHintHTML(s, opts) {
   opts = opts || {};
   const parts = [];
+
+  // 1. 建議食用有效含量
   if (s.recommendation) {
-    parts.push(`<span class="dh-rec">建議每日：<b>${esc(s.recommendation)}</b></span>`);
+    parts.push(`<span class="dh-rec">建議食用：<b>${esc(s.recommendation)}</b></span>`);
+  } else if (s.recommendAmount > 0) {
+    parts.push(`<span class="dh-rec">建議食用：<b>${s.recommendAmount} ${esc(s.amountUnit)}</b></span>`);
   }
-  if (s.perPillAmount > 0) {
-    const pills = getPerDosePills(s);
-    parts.push(`<span class="dh-pill">每劑需 <b>${pills}</b> ${esc(s.unit)}（每粒 ${s.perPillAmount} ${esc(s.amountUnit)}）</span>`);
+
+  // 2. 建議食用有效含量之下需要食幾多粒
+  if (s.perPillAmount > 0 && s.recommendAmount > 0) {
+    const recPills = Math.max(1, Math.ceil(s.recommendAmount / s.perPillAmount));
+    parts.push(`<span class="dh-rec-pill">建議劑量需 <b>${recPills}</b> ${esc(s.unit)}</span>`);
   } else if (s.dosePills > 0) {
-    parts.push(`<span class="dh-pill">每劑 <b>${s.dosePills}</b> ${esc(s.unit)}</span>`);
+    parts.push(`<span class="dh-rec-pill">建議劑量需 <b>${s.dosePills}</b> ${esc(s.unit)}</span>`);
   }
+
+  // 3. 目標頁設定嘅食用含量需要食幾多粒
+  if (s.perPillAmount > 0) {
+    const targetPills = getPerDosePills(s);
+    parts.push(`<span class="dh-pill">目標劑量需 <b>${targetPills}</b> ${esc(s.unit)}</span>`);
+  } else if (s.dosePills > 0) {
+    parts.push(`<span class="dh-pill">目標 <b>${s.dosePills}</b> ${esc(s.unit)}</span>`);
+  }
+
   if (!parts.length) return '';
   return `<div class="dose-hint${opts.compact ? ' compact' : ''}">${parts.join('')}</div>`;
 }
@@ -1084,7 +1075,7 @@ function renderReceivePage() {
 }
 
 /* ============================================================
-   設定頁（1.1 / 1.2 / 1.3 三處都加入提示）
+   設定頁（1.1 / 1.2 / 1.3 三處都顯示三項）
    ============================================================ */
 function renderSettingsPage() {
   if (state.isEditingItems) buildEditItemsView();
@@ -1181,7 +1172,7 @@ function buildEditItemsView() {
     <div class="page">
       <header class="page-header"><div class="page-header-left">${brandHTML()}<span class="page-subtitle">編輯補給品</span></div></header>
       <div class="page-content">
-        <p class="setting-section-desc">可修改名稱、顏色、單位。點擊 ⚙ 可設定每樽粒數、每粒有效含量（mg/g）等詳細資料。</p>
+        <p class="setting-section-desc">可修改名稱、顏色、單位。點擊 ⚙ 可設定每樽粒數、每粒有效含量（mg/g）、建議食用含量等。</p>
         <div class="edit-list">${rows}</div>
         <button class="add-item-btn" data-act="add-item">+ 新增補給品</button>
         <button class="done-btn" data-act="exit-edit-items" style="margin-top:20px;width:100%;padding:14px;font-size:15px;">✓ 完成並返回</button>
@@ -1421,7 +1412,7 @@ document.addEventListener('click', e => {
       dosePills: 1, perPillAmount: 0, amountUnit: 'mg',
       dailyDoses: 1, bottlePills: 100, price: 0, url: '',
       offers: [], selectedOfferId: 'main', lastDeducted: toDateStr(todayDate()),
-      doseMode: 'amount', targetAmount: 0, planMonths: 6, recommendation: ''
+      doseMode: 'amount', targetAmount: 0, planMonths: 6, recommendation: '', recommendAmount: 0
     });
     state.homeOrder.push(newKey);
     state.homeVisible[newKey] = true;
@@ -1602,7 +1593,7 @@ function openUnifiedMonthsModal() {
 }
 
 /* ============================================================
-   Modal：編輯補給品詳細
+   Modal：編輯補給品詳細（新增「建議食用有效含量」數字欄位）
    ============================================================ */
 function openSupplementDetailModal(s) {
   const overlay = document.createElement('div');
@@ -1630,8 +1621,13 @@ function openSupplementDetailModal(s) {
         </select>
       </div>
       <div class="modal-field">
-        <label>建議每日有效含量（論文參考，可自行修改）</label>
+        <label>建議食用有效含量（顯示文字，例如「800 mg EPA/DHA」）</label>
         <input type="text" id="dRecommendation" value="${esc(s.recommendation || '')}" placeholder="例如 800 mg EPA/DHA">
+      </div>
+      <div class="modal-field">
+        <label>建議食用有效含量（數字，用於計算建議粒數）</label>
+        <input type="number" step="0.01" id="dRecommendAmount" value="${s.recommendAmount || 0}">
+        <div class="modal-hint">單位：${esc(s.amountUnit)}。例如建議 800 mg 就填 800。</div>
       </div>
       <button class="done-btn" id="dSave" style="width:100%;padding:12px;margin-top:10px;">儲存</button>
     </div>`;
@@ -1642,10 +1638,12 @@ function openSupplementDetailModal(s) {
     const perPill = Math.max(0, parseFloat(document.getElementById('dPerPill').value) || 0);
     const unit = document.getElementById('dUnit').value;
     const rec = document.getElementById('dRecommendation').value.trim();
+    const recAmount = Math.max(0, parseFloat(document.getElementById('dRecommendAmount').value) || 0);
     s.bottlePills = pills;
     s.perPillAmount = perPill;
     s.amountUnit = unit;
     s.recommendation = rec;
+    s.recommendAmount = recAmount;
     if (s.doseMode === 'pill') {
       s.targetAmount = s.dosePills * perPill;
     } else {
@@ -1786,7 +1784,7 @@ loadData();
 render();
 (function showVersion() {
   const el = document.getElementById('appVersion');
-  if (el) el.textContent = 'v7.0';
+  if (el) el.textContent = 'v8.0';
 })();
 </script>
 </body>
