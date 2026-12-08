@@ -875,7 +875,8 @@ function renderPlanPage() {
     return `
       <div class="plan-card" data-key="${s.key}">
         <div class="plan-head"><span class="supp-dot" style="background:${s.color}"></span><span class="plan-name">${esc(s.name)}</span></div>
-        <div class="plan-meta">現有 <b>${s.stock}</b> ${esc(s.unit)} · 每日 ${dailyPills(s)} ${esc(s.unit)}</div>
+            <div class="plan-meta">現有 <b>${s.stock}</b> ${esc(s.unit)} · 每日 ${dailyPills(s)} ${esc(s.unit)}</div>
+        <div class="plan-meta">還可食 <b>${dosesAvailable(s)}</b> 劑</div>
         <div class="plan-meta">${s.planMonths} 個月需 <b>${needed}</b> ${esc(s.unit)}（每樽 ${s.bottlePills} ${esc(s.unit)}）</div>
         ${doseHintHTML(s)}
         <div class="plan-result">${result}</div>
